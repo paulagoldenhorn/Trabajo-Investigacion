@@ -1,17 +1,16 @@
-# Repositorio de Investigación
+# Trabajo de Investigación
 
-Investigación sobre desarrollo de software asistido por Inteligencia Artificial aplicando *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
-
-La rama `main` contiene el proyecto base inicializado. A partir de la misma, se ramifica de forma aislada e independiente cada caso de uso. Hay una rama por patrón implementado.
+Este repositorio documenta el procedimiento y reúne los resultados de un trabajo de investigación sobre el desarrollo de software asistido por inteligencia artificial aplicando la metodología *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
 
 ## Estructura de ramas del repositorio
 
-* **Proyecto base:** `main`. Contiene la herramienta GitHub Spec Kit inicializada y la constitución del proyecto.
-* **Patrones creacionales:**
+La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
+
+* **Patrones creacionales**
   * `Strategy`
-* **Patrones estructurales:**
+* **Patrones estructurales**
   * `Nombre`
-* **Patrones de comportamiento:**
+* **Patrones de comportamiento**
   * `Nombre`
 
 ## Parámetros del entorno
