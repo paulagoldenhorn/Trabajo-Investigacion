@@ -1,6 +1,6 @@
 # Repositorio de Investigación
 
-Este repositorio reúne los resultados de una investigación sobre la aplicación de la metodología *Spec-Driven Development* (SDD) combinada con patrones de diseño orientados a objetos.
+Investigación sobre desarrollo de software asistido por Inteligencia Artificial aplicando *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
 
 La rama `main` contiene el proyecto base inicializado. A partir de la misma, se ramifica de forma aislada e independiente cada caso de uso. Hay una rama por patrón implementado.
 
