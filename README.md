@@ -29,15 +29,16 @@ La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit
 Ejecutar en la terminal los siguientes comandos:
 
 ```bash
-# 1. Instalar uv
+# 1. Instalación del gestor de paquetes y herramientas uv
 pip install uv
 
-# 2. Instalar Spec Kit version 1.2.2
+# 2. Instalación de GitHub Spec Kit (versión 1.2.2) mediante uv
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.2
 
-# 3. Inicializar herramienta en el directorio raíz del proyecto, integrado con Copilot
-specify init --here --integration copilot
+# 3. Inicialización de Spec Kit en el directorio actual (raíz del repositorio), configurado para GitHub Copilot y scripts de shell sh (POSIX Shell (bash/zsh))
+specify init --here --integration co-pilot --script sh
 ```
+
 ### 2. Crear la constitución del proyecto
 
 Ejecutar en la pestaña de chat el siguiente prompt:
@@ -65,4 +66,4 @@ Ejecutar en la pestaña de chat el siguiente prompt:
 
 10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
 ```
-
+> **Detalle sobre la ejecución:** **Modelo de lenguaje** `Copilot Fusion (mai-code-2-flash)` • **Tiempo de ejecución** 57s • **Créditos consumidos** 0,7.
