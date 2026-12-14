@@ -20,8 +20,6 @@ La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit
 * **Agente:** GitHub Copilot (modo `Auto`).
 * **Modelo de lenguaje:** Selección automática en cada ejecución.
 
----
-
 ## Inicialización del proyecto base (`main`)
 
 ### 1. Inicializar GitHub Spec Kit
