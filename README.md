@@ -64,6 +64,5 @@ Ejecutar en la pestaña de chat el siguiente prompt:
 9. Roles visibles: cada clase tiene un nombre que refleja su rol en el patrón y un comentario breve que lo explica, para poder ubicar el patrón sin leer todo el código.
 
 10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
-
 ```
 
