@@ -1,0 +1,3 @@
+Hola, este es un archivo de texto.
+Tiene tres líneas.
+Fin del archivo.
