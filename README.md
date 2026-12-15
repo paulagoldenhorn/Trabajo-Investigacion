@@ -1,4 +1,5 @@
-# Patrón `Strategy` (Categoría: Comportamiento)
+# Patrón *Strategy*
+![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Comportamiento-orange) 
 
 ## 1. Descripción del caso de uso
 
@@ -18,7 +19,7 @@
 | **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 18s | 2,5
 | **Total** | - | **05m 56s** | **7,3**
 
-### Prompt Specify
+### Prompt `Specify`
 
 ```text
 /speckit-specify Quiero un módulo que permita leer archivos de diferentes tipos que existen dentro del proyecto y mostrar su contenido por consola.
@@ -50,7 +51,7 @@ Criterios de éxito:
 No dejes marcas [NEEDS CLARIFICATION]: si algo no está definido, asume la opción más simple y documenta la suposición.
 ```
 
-### Prompt Plan
+### Prompt `Plan`
 
 ```text
 /speckit-plan Stack técnico: Java 17+, sin paquetes (sin declaración package), sin dependencias externas ni herramientas de build. Se compila con javac y se ejecuta con java desde la raíz del proyecto. Lectura de archivos con java.nio.file (Files), usando UTF-8.
@@ -70,13 +71,13 @@ Para agregar un tipo nuevo solo debe hacer falta una clase nueva que implemente 
 Al finalizar la implementación, compilar y ejecutar Main para comprobar que funciona.
 ```
 
-### Prompt Tasks
+### Prompt `Tasks`
 
 ```text
 /speckit-tasks Generá la lista de tareas para implementar el plan completo. No incluyas tareas de tests ni de documentación externa (README, guías); los comentarios en el código sí se incluyen, según la constitution.
 ```
 
-### Prompt Implement
+### Prompt `Implement`
 ```text
 /speckit-implement Implementá todas las tareas de tasks.md.
 ```
