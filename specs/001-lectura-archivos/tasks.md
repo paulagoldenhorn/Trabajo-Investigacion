@@ -16,7 +16,7 @@ description: "Tareas de implementación para la lectura de archivos"
 
 **Propósito**: Preparar la estructura fuente indicada por el plan.
 
-- [ ] T001 Crear el directorio fuente `src/` para las seis clases Java previstas en el plan.
+- [X] T001 Crear el directorio fuente `src/` para las seis clases Java previstas en el plan.
 
 ---
 
@@ -24,8 +24,8 @@ description: "Tareas de implementación para la lectura de archivos"
 
 **Propósito**: Crear la interfaz y el Context compartidos por las historias.
 
-- [ ] T002 Crear `src/FileReadStrategy.java` con el único método `String read(Path path) throws IOException` y un comentario breve en español que identifique su rol Strategy.
-- [ ] T003 Crear `src/FileReaderContext.java` con `Map<String, FileReadStrategy>`, `register(String extension, FileReadStrategy strategy)` y `read(Path path) throws IOException`; obtener la extensión en minúsculas (vacía si no existe), delegar al lector registrado y lanzar `IllegalArgumentException` con la extensión si falta un lector. La única condición permitida es comprobar que exista una estrategia para la extensión; no usar `if`/`else`/`switch` por tipo ni capturar excepciones. Añadir comentario breve en español sobre el rol Context. Requiere T002.
+- [X] T002 Crear `src/FileReadStrategy.java` con el único método `String read(Path path) throws IOException` y un comentario breve en español que identifique su rol Strategy.
+- [X] T003 Crear `src/FileReaderContext.java` con `Map<String, FileReadStrategy>`, `register(String extension, FileReadStrategy strategy)` y `read(Path path) throws IOException`; obtener la extensión en minúsculas (vacía si no existe), delegar al lector registrado y lanzar `IllegalArgumentException` con la extensión si falta un lector. La única condición permitida es comprobar que exista una estrategia para la extensión; no usar `if`/`else`/`switch` por tipo ni capturar excepciones. Añadir comentario breve en español sobre el rol Context. Requiere T002.
 
 ---
 
@@ -37,10 +37,10 @@ description: "Tareas de implementación para la lectura de archivos"
 
 ### Implementación
 
-- [ ] T004 [P] [US1] Crear `src/TxtReadStrategy.java` para leer líneas UTF-8 con `Files` y devolverlas en orden, sin capturar excepciones; añadir comentario breve en español que identifique su rol.
-- [ ] T005 [P] [US1] Crear `src/CsvReadStrategy.java` para leer líneas UTF-8, separar cada fila por coma (preservando columnas vacías finales) y unir los valores con ` | `, sin librerías ni captura de excepciones; añadir comentario breve en español que identifique su rol.
-- [ ] T006 [P] [US1] Crear `src/JsonReadStrategy.java` para leer el texto UTF-8 con `Files` y devolverlo sin parsear ni capturar excepciones; añadir comentario breve en español que identifique su rol.
-- [ ] T007 [US1] Crear `src/Main.java` como cliente Strategy: crear el Context, registrar `txt`, `csv` y `json`, procesar inicialmente solo `data/ejemplo.txt`, `data/ejemplo.csv` y `data/ejemplo.json` en ese orden e imprimir el nombre antes del contenido; añadir comentario breve en español que identifique su rol. Requiere T003-T006.
+- [X] T004 [P] [US1] Crear `src/TxtReadStrategy.java` para leer líneas UTF-8 con `Files` y devolverlas en orden, sin capturar excepciones; añadir comentario breve en español que identifique su rol.
+- [X] T005 [P] [US1] Crear `src/CsvReadStrategy.java` para leer líneas UTF-8, separar cada fila por coma (preservando columnas vacías finales) y unir los valores con ` | `, sin librerías ni captura de excepciones; añadir comentario breve en español que identifique su rol.
+- [X] T006 [P] [US1] Crear `src/JsonReadStrategy.java` para leer el texto UTF-8 con `Files` y devolverlo sin parsear ni capturar excepciones; añadir comentario breve en español que identifique su rol.
+- [X] T007 [US1] Crear `src/Main.java` como cliente Strategy: crear el Context, registrar `txt`, `csv` y `json`, procesar inicialmente solo `data/ejemplo.txt`, `data/ejemplo.csv` y `data/ejemplo.json` en ese orden e imprimir el nombre antes del contenido; añadir comentario breve en español que identifique su rol. Requiere T003-T006.
 
 ---
 
@@ -52,7 +52,7 @@ description: "Tareas de implementación para la lectura de archivos"
 
 ### Implementación
 
-- [ ] T008 [US2] Actualizar `src/Main.java` para procesar, en orden, `data/ejemplo.txt`, `data/ejemplo.xyz`, `data/ejemplo.csv`, `data/inexistente.txt` y `data/ejemplo.json`; capturar específicamente `NoSuchFileException` antes que `IOException` y capturar también `IllegalArgumentException`; cada mensaje debe identificar ruta y motivo, no mostrar stack traces y continuar con la siguiente ruta. Requiere T007.
+- [X] T008 [US2] Actualizar `src/Main.java` para procesar, en orden, `data/ejemplo.txt`, `data/ejemplo.xyz`, `data/ejemplo.csv`, `data/inexistente.txt` y `data/ejemplo.json`; capturar específicamente `NoSuchFileException` antes que `IOException` y capturar también `IllegalArgumentException`; cada mensaje debe identificar ruta y motivo, no mostrar stack traces y continuar con la siguiente ruta. Requiere T007.
 
 ---
 
@@ -64,7 +64,7 @@ description: "Tareas de implementación para la lectura de archivos"
 
 ### Implementación
 
-- [ ] T009 [P] [US3] Completar el comentario breve de rol en `src/FileReaderContext.java` para indicar que un formato nuevo se incorpora con una implementación de `FileReadStrategy` y una llamada a `register` en `Main`, sin modificar los lectores existentes. Requiere T003.
+- [X] T009 [P] [US3] Completar el comentario breve de rol en `src/FileReaderContext.java` para indicar que un formato nuevo se incorpora con una implementación de `FileReadStrategy` y una llamada a `register` en `Main`, sin modificar los lectores existentes. Requiere T003.
 
 ---
 
@@ -72,7 +72,7 @@ description: "Tareas de implementación para la lectura de archivos"
 
 **Propósito**: Confirmar que la implementación integrada compila y demuestra el recorrido requerido.
 
-- [ ] T010 Compilar y ejecutar desde la raíz con `mkdir -p out && javac -encoding UTF-8 -d out src/*.java && java -cp out Main`; comprobar la salida definida para las cinco rutas y que `data/inexistente.txt` siga ausente, sin modificar archivos bajo `data/`.
+- [X] T010 Compilar y ejecutar desde la raíz con `mkdir -p out && javac -encoding UTF-8 -d out src/*.java && java -cp out Main`; comprobar la salida definida para las cinco rutas y que `data/inexistente.txt` siga ausente, sin modificar archivos bajo `data/`.
 
 ---
 
