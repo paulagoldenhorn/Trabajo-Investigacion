@@ -118,6 +118,4 @@ Archivo: data/ejemplo.json
 
 ## 4. Diagrama UML
 
-`![Diagrama UML Strategy](./docs/uml-strategy.png)`
-
-Descripción breve del diagrama.
+![Diagrama UML Strategy](./docs/uml-strategy.png)
