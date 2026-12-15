@@ -11,15 +11,13 @@
 
 ## 2. Registro de ejecución
 
-**Modelo de lenguaje:** `nombre` (seleccionado automáticamente por GitHub Copilot)
-
-| Fase SDD | Tiempo de ejecución | Créditos consumidos
-| :--- | :--- | :--- |
-| **Specify** | 00m 00s | 0,0 
-| **Plan** | 00m 00s | 0,0
-| **Tasks** | 00m 00s | 0,0
-| **Implement** | 00m 00s | 0,0
-| **Total** | 00m 00s | 0,0
+| Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
+| :--- | :--- | :--- | :--- |
+| **Specify** | Copilot Fusion (gpt-6-luna) | 01m 23s | 1,6 
+| **Plan** | Copilot Fusion (gpt-6-luna) | 01m 39s | 1,6
+| **Tasks** | Copilot Fusion (gpt-6-luna) | 01m 36s | 1,6
+| **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 18s | 2,5
+| **Total** | - | **05m 56s** | **7,3**
 
 ### Prompt Specify
 
@@ -90,6 +88,33 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 * [ ] **Algo:** Algo.
 * [ ] **Hallazgo específico del caso:** `<Anotar aquí cualquier desvío, alucinación, ajuste manual necesario o acierto notable del agente.>`
 
+## 4. Salida por consola
+Resultado de ejecutar `java -cp out Main`:
+```bash
+Archivo: data/ejemplo.txt
+Hola, este es un archivo de texto.
+Tiene tres líneas.
+Fin del archivo.
+
+Archivo: data/ejemplo.xyz
+Motivo: Extensión no soportada: xyz.
+
+Archivo: data/ejemplo.csv
+nombre | edad | ciudad
+Gonzalo | 28 | Buenos Aires
+Valeria | 35 | Córdoba
+Marcos | 42 | Rosario
+
+Archivo: data/inexistente.txt
+Motivo: el archivo no existe.
+
+Archivo: data/ejemplo.json
+{
+  "nombre": "Gonzalo",
+  "edad": 28,
+  "ciudad": "Buenos Aires"
+}
+```
 
 ## 4. Diagrama UML
 
