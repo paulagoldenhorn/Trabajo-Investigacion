@@ -7,11 +7,9 @@ Este repositorio documenta el procedimiento y reúne los resultados de un trabaj
 La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
 
 * **Patrones creacionales**
-  * `Strategy`
+  * [Strategy](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/strategy)
 * **Patrones estructurales**
-  * `Nombre`
 * **Patrones de comportamiento**
-  * `Nombre`
 
 ## Parámetros del entorno
 
