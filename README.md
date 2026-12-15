@@ -4,10 +4,9 @@
 
 **Problema:** Se desea crear un módulo capaz de leer diferentes tipos de archivos y mostrar su contenido por consola. Inicialmente, se necesitan leer archivos TXT, CSV y JSON, pero se planea incluir más tipos en el futuro.
 
-**Solución:** Con el patrón `Strategy`, se puede definir una interfaz común para leer un archivo, encapsular cada forma distinta de hacerlo según el archivo de entrada en clases concretas, y acceder a éstas a través de un contexto configurado con el tipo de estrategia correspondiente. 
+**Solución:** Con el patrón `Strategy`, se puede definir una interfaz común para leer un archivo, encapsular cada forma distinta de hacerlo según el archivo de entrada en clases concretas, y acceder a estas a través de un contexto que resuelve y delega la tarea de lectura en la estrategia correspondiente según la extensión.
 
-**Supuestos:** En el proyecto debe existir una carpeta `/data` con cuatro archivos de ejemplo: `ejemplo.txt`, `ejemplo.csv`, `ejemplo.json` y `ejemplo.xyz`, este último con una extensión no soportada a propósito.
-
+**Supuestos:** En el proyecto debe existir una carpeta `/data` con cuatro archivos de ejemplo: `ejemplo.txt`, `ejemplo.csv`, `ejemplo.json` y `ejemplo.xyz` (este último con una extensión no soportada a propósito). Asimismo, no debe existir el archivo `inexistente.txt`, con el fin de validar el manejo de errores de lectura.
 
 ## 2. Registro de ejecución
 
