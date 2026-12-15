@@ -83,9 +83,13 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 
 
 ## 3. Puntos de verificación 
+Se verificó que el código generado cumpla con los siguientes criterios:
+* [X]	**Polimorfismo:** el contexto no contiene condicionales por tipo para elegir el algoritmo; resuelve y delega en la estrategia correspondiente a partir de un criterio de selección (en este caso, la extensión del archivo).
+* [X]	**Contrato y encapsulación:** existe una interfaz común con la operación principal (en este caso, la lectura del archivo) y cada estrategia concreta se encapsula en su propia clase.
+* [X]	**Acoplamiento a la abstracción:** el contexto solo referencia la interfaz de estrategia (nunca clases concretas), y la creación y registro de estrategias se realizan en el cliente.
+* [X]	**Extensibilidad:** agregar un nuevo comportamiento requiere crear una nueva clase de estrategia y registrarla en el cliente, sin alterar la lógica central del contexto.
+* [X]	**Comportamiento esperado:** la ejecución del cliente produce el resultado esperado para los casos válidos y maneja de forma controlada y legible los casos inválidos o ausentes (en este caso, salida coherente para el contenido de los archivos `ejemplo.txt`, `ejemplo.csv`, `ejemplo.json` y mensajes claros ante una extensión no soportada como `ejemplo.xyz` o ante archivo inexistente como `inexistente.txt`).
 
-* [ ] **Algo:** Algo.
-* [ ] **Hallazgo específico del caso:** `<Anotar aquí cualquier desvío, alucinación, ajuste manual necesario o acierto notable del agente.>`
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
