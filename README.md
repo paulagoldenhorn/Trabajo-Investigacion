@@ -1,67 +1,98 @@
-# Trabajo de Investigación
+# Patrón `Strategy` (Categoría: Comportamiento)
 
-Este repositorio documenta el procedimiento y reúne los resultados de un trabajo de investigación sobre el desarrollo de software asistido por inteligencia artificial aplicando la metodología *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
+## 1. Descripción del caso de uso
 
-## Estructura de ramas del repositorio
+**Problema:** Se desea crear un módulo capaz de leer diferentes tipos de archivos y mostrar su contenido por consola. Inicialmente, se necesitan leer archivos TXT, CSV y JSON, pero se planea incluir más tipos en el futuro.
 
-La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
+**Solución:** Con el patrón `Strategy`, se puede definir una interfaz común para leer un archivo, encapsular cada forma distinta de hacerlo según el archivo de entrada en clases concretas, y acceder a éstas a través de un contexto configurado con el tipo de estrategia correspondiente. 
 
-* **Patrones creacionales**
-  * `Strategy`
-* **Patrones estructurales**
-  * `Nombre`
-* **Patrones de comportamiento**
-  * `Nombre`
+**Supuestos:** En el proyecto debe existir una carpeta `/data` con cuatro archivos de ejemplo: `ejemplo.txt`, `ejemplo.csv`, `ejemplo.json` y `ejemplo.xyz`, este último con una extensión no soportada a propósito.
 
-## Parámetros del entorno
 
-* **Etorno:** GitHub Codespaces.
-* **Herramienta SDD:** GitHub Spec Kit (`v1.2.2`)
-* **Agente:** GitHub Copilot (modo `Auto`).
-* **Modelo de lenguaje:** Selección automática en cada ejecución.
+## 2. Registro de ejecución
 
-## Inicialización del proyecto base (`main`)
+**Modelo de lenguaje:** `nombre` (seleccionado automáticamente por GitHub Copilot)
 
-### 1. Inicializar GitHub Spec Kit
+| Fase SDD | Tiempo de ejecución | Créditos consumidos
+| :--- | :--- | :--- |
+| **Specify** | 00m 00s | 0,0 
+| **Plan** | 00m 00s | 0,0
+| **Tasks** | 00m 00s | 0,0
+| **Implement** | 00m 00s | 0,0
+| **Total** | 00m 00s | 0,0
 
-Ejecutar en la terminal los siguientes comandos:
-
-```bash
-# 1. Instalación del gestor de paquetes y herramientas uv
-pip install uv
-
-# 2. Instalación de GitHub Spec Kit (versión 1.2.2) mediante uv
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.2
-
-# 3. Inicialización de Spec Kit en el directorio actual (raíz del repositorio), configurado para GitHub Copilot y scripts de shell sh (POSIX Shell (bash/zsh))
-specify init --here --integration co-pilot --script sh
-```
-
-### 2. Crear la constitución del proyecto
-
-Ejecutar en la pestaña de chat el siguiente prompt:
+### Prompt Specify
 
 ```text
-/speckit-constitution Crea los principios del proyecto con estas reglas:
+/speckit-specify Quiero un módulo que permita leer archivos de diferentes tipos que existen dentro del proyecto y mostrar su contenido por consola.
 
-1. Simplicidad primero: el código debe ser fácil de leer, con clases cortas, nombres descriptivos y sin abstracciones innecesarias.
+Tipos de archivo soportados inicialmente: TXT, CSV y JSON. Se espera que en el futuro se agreguen más tipos (por ejemplo XML o Markdown), por lo que agregar un tipo nuevo no debe obligar a modificar la lógica de lectura de los tipos existentes.
 
-2. Restricciones: no se implementan endpoints, servidores web, interfaces gráficas ni bases de datos, los sistemas externos que el caso requiera se simulan con clases propias y la interacción con el usuario es solo por consola.
+Usuarios:
+- Persona que ejecuta el programa de ejemplo: quiere ver por consola el contenido de los archivos.
+- Persona desarrolladora que mantiene el módulo: quiere poder sumar nuevos tipos de archivo.
 
-3. Un solo patrón protagonista: se aplica únicamente el patrón indicado en el plan, sin otros patrones salvo que el plan los declare como colaboradores imprescindibles y sin frameworks.
+Historias de usuario:
+1. Como persona que ejecuta el ejemplo, quiero leer un archivo TXT y ver su contenido línea por línea en la consola.
+2. Como persona que ejecuta el ejemplo, quiero leer un archivo CSV y ver sus filas con las columnas claramente separadas en la consola.
+3. Como persona que ejecuta el ejemplo, quiero leer un archivo JSON y ver su contenido en la consola.
+4. Como persona desarrolladora que mantiene el módulo, quiero poder sumar el soporte de un nuevo tipo de archivo sin tocar el código de los tipos ya soportados.
+5. Como persona que ejecuta el ejemplo, quiero recibir un mensaje claro si intento leer un archivo con una extensión no soportada o que no existe.
 
-4. Lenguaje y herramientas: Java 17 o superior, sin dependencias externas ni herramientas de build, salvo que el plan lo justifique explícitamente, y sin usar clases ni métodos obsoletos de la biblioteca estándar.
+Contexto: el proyecto ya cuenta con una carpeta "data" con cuatro archivos de ejemplo (ejemplo.txt, ejemplo.csv, ejemplo.json y ejemplo.xyz, este último con una extensión no soportada a propósito), que sirven solo para demostrar el módulo y no forman parte de él. El archivo data/inexistente.txt no existe a propósito y no debe crearse.
 
-5. Anti-sobrediseño: no agregar clases, interfaces, utilidades ni configuración que no sean estrictamente necesarias para cumplir la especificación.
+El programa principal recorre en este orden los archivos data/ejemplo.txt, data/ejemplo.xyz, data/ejemplo.csv, data/inexistente.txt y data/ejemplo.json. Para cada uno muestra por consola el nombre del archivo y su contenido. Si un archivo tiene una extensión no soportada o no existe, muestra un mensaje claro que indica el archivo y el motivo, y continúa con el siguiente sin interrumpirse.
 
-6. Tests: en esta versión no se escriben tests automatizados ni se agregan frameworks de testing, y la verificación se hace ejecutando el programa y revisando la salida por consola.
+Fuera de alcance: endpoints, APIs, interfaz gráfica, escritura o modificación de archivos, validación del contenido, archivos grandes, lectura de archivos fuera del proyecto, tests automatizados.
 
-7. Idioma: todos los artefactos (constitution, spec, plan, tasks) y los comentarios del código se redactan en español, y los nombres de clases, métodos y variables se escriben en inglés.
+Criterios de éxito:
+- Al ejecutar el programa se ven en consola los contenidos de los tres archivos, correctamente identificados.
+- Un archivo con extensión no soportada o que no existe produce un mensaje claro que indica el archivo y el motivo, y el programa no se rompe.
+- Sumar un tipo nuevo requiere solo agregar código nuevo para ese tipo, sin cambiar los lectores existentes.
 
-8. Manejo de errores: si el caso de uso puede fallar, los errores se señalan con excepciones estándar de Java (sin crear clases personalizadas) y se capturan de forma específica en un único lugar, el programa principal, que muestra un mensaje claro por consola y continúa con la siguiente operación, sin catch vacíos, sin capturar Exception genérica y sin mostrar stack traces, y si el caso no puede fallar no se agrega manejo de errores.
-
-9. Roles visibles: cada clase tiene un nombre que refleja su rol en el patrón y un comentario breve que lo explica, para poder ubicar el patrón sin leer todo el código.
-
-10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
+No dejes marcas [NEEDS CLARIFICATION]: si algo no está definido, asume la opción más simple y documenta la suposición.
 ```
-> **Detalle sobre la ejecución:** **Modelo de lenguaje** `Copilot Fusion (mai-code-2-flash)` • **Tiempo de ejecución** 57s • **Créditos consumidos** 0,7.
+
+### Prompt Plan
+
+```text
+/speckit-plan Stack técnico: Java 17+, sin paquetes (sin declaración package), sin dependencias externas ni herramientas de build. Se compila con javac y se ejecuta con java desde la raíz del proyecto. Lectura de archivos con java.nio.file (Files), usando UTF-8.
+
+Patrón de diseño obligatorio: Strategy. Roles:
+- Strategy (interfaz): FileReadStrategy, con un único método "String read(Path path) throws IOException" que devuelve el contenido ya formateado para mostrar.
+- Estrategias concretas, cada una en su propio archivo: TxtReadStrategy (devuelve las líneas del texto), CsvReadStrategy (separa las columnas por coma, sin librerías, y muestra cada fila con " | " entre columnas), JsonReadStrategy (lee el contenido como texto y lo devuelve tal cual, sin parsear). Ninguna captura excepciones.
+- Context: FileReaderContext, con un Map<String, FileReadStrategy>, un método "register(String extension, FileReadStrategy strategy)" y un método "String read(Path path) throws IOException" que obtiene la extensión en minúsculas (vacía si el archivo no tiene), selecciona la estrategia en el mapa y delega la lectura. No contiene if/else ni switch por tipo de archivo: la única condición permitida es comprobar que existe una estrategia para la extensión y, si no existe, lanzar IllegalArgumentException con un mensaje que incluya la extensión. No captura excepciones: la IOException de una estrategia (por ejemplo, archivo inexistente) se propaga.
+- Cliente: Main, que crea el Context, registra las tres estrategias con register y recorre los archivos indicados en la spec. Es el único lugar con try/catch: captura de forma específica IllegalArgumentException y IOException (NoSuchFileException antes que IOException), muestra un mensaje que indica el archivo y el motivo, y continúa con el siguiente.
+
+Estructura de archivos:
+- data/ ya existe con los archivos de ejemplo de la spec: no se modifica ni se agregan archivos nuevos en ella.
+- src/Main.java, src/FileReadStrategy.java, src/TxtReadStrategy.java, src/CsvReadStrategy.java, src/JsonReadStrategy.java, src/FileReaderContext.java
+
+Para agregar un tipo nuevo solo debe hacer falta una clase nueva que implemente FileReadStrategy y una línea de registro en Main.
+
+Al finalizar la implementación, compilar y ejecutar Main para comprobar que funciona.
+```
+
+### Prompt Tasks
+
+```text
+/speckit-tasks Generá la lista de tareas para implementar el plan completo. No incluyas tareas de tests ni de documentación externa (README, guías); los comentarios en el código sí se incluyen, según la constitution.
+```
+
+### Prompt Implement
+```text
+/speckit-implement Implementá todas las tareas de tasks.md.
+```
+
+
+## 3. Puntos de verificación 
+
+* [ ] **Algo:** Algo.
+* [ ] **Hallazgo específico del caso:** `<Anotar aquí cualquier desvío, alucinación, ajuste manual necesario o acierto notable del agente.>`
+
+
+## 4. Diagrama UML
+
+`![Diagrama UML Strategy](./docs/uml-strategy.png)`
+
+Descripción breve del diagrama.
