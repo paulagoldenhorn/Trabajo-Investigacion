@@ -1,65 +1,108 @@
-# Trabajo de Investigación
+# Patrón *Builder*
+![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Creacionales-blue) 
 
-Este repositorio documenta el procedimiento y reúne los resultados de un trabajo de investigación sobre el desarrollo de software asistido por inteligencia artificial aplicando la metodología *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
+## 1. Descripción del caso de uso
 
-## Estructura de ramas del repositorio
+**Problema:** El fin es crear un módulo capaz de armar peticiones HTTP, las cuales pueden tener diferentes métodos y datos (URL, encabezados y cuerpo) pero que, en esencia, se construyen de la misma manera. Inicialmente se soportan los métodos GET y POST, aunque se planea poder agregar más en el futuro. Además, se debe poder generar una documentación en formato JSON de cada tipo de petición. 
 
-La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
+**Solución:** Con el patrón `Builder`, se puede encapsular en una interfaz la definición de los pasos de construcción para que cada constructor concreto los implemente y produzca un resultado distinto (uno la petición HTTP y otro su documentación JSON). Luego, un director ensambla cada tipo de petición invocando esos pasos en el orden correcto, sin conocer qué constructor concreto recibe. Así, el mismo proceso de armado sirve para obtener ambos productos.
 
-* **Patrones creacionales**
-  * [Strategy](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/strategy)
-* **Patrones estructurales**
-* **Patrones de comportamiento**
+## 2. Registro de ejecución
 
-## Parámetros del entorno
+| Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
+| :--- | :--- | :--- | :--- |
+| **Specify** | model | 00m 00s | 0,0 
+| **Plan** | model | 00m 00s | 0,0 
+| **Tasks** | model | 00m 00s | 0,0 
+| **Implement** | model | 00m 00s | 0,0 
+| **Total** | - | **00m 00** | **0,0**
 
-* **Etorno:** GitHub Codespaces.
-* **Herramienta SDD:** GitHub Spec Kit (`v1.2.2`)
-* **Agente:** GitHub Copilot (modo `Auto`).
-* **Modelo de lenguaje:** Selección automática en cada ejecución.
-
-## Inicialización del proyecto base (`main`)
-
-### 1. Inicializar GitHub Spec Kit
-
-Ejecutar en la terminal los siguientes comandos:
-
-```bash
-# 1. Instalación del gestor de paquetes y herramientas uv
-pip install uv
-
-# 2. Instalación de GitHub Spec Kit (versión 1.2.2) mediante uv
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.2
-
-# 3. Inicialización de Spec Kit en el directorio actual (raíz del repositorio), configurado para GitHub Copilot y scripts de shell sh (POSIX Shell (bash/zsh))
-specify init --here --integration co-pilot --script sh
-```
-
-### 2. Crear la constitución del proyecto
-
-Ejecutar en la pestaña de chat el siguiente prompt:
+### Prompt `Specify`
 
 ```text
-/speckit-constitution Crea los principios del proyecto con estas reglas:
+/speckit-specify Quiero un módulo que permita armar peticiones HTTP de distintos tipos y generar la documentación en formato JSON de cada tipo de petición. Las peticiones solo se construyen y se muestran por consola: no se envían a ningún servidor.
 
-1. Simplicidad primero: el código debe ser fácil de leer, con clases cortas, nombres descriptivos y sin abstracciones innecesarias.
+Tipos de petición soportados inicialmente: GET y POST. Todas las peticiones se arman con los mismos pasos (definir la URL, el método, los encabezados y, si corresponde, el cuerpo), pero cada tipo usa valores distintos. Se espera que en el futuro se agreguen más tipos (por ejemplo PUT o DELETE), por lo que agregar un tipo nuevo no debe obligar a modificar el armado de los tipos existentes.
 
-2. Restricciones: no se implementan endpoints, servidores web, interfaces gráficas ni bases de datos, los sistemas externos que el caso requiera se simulan con clases propias y la interacción con el usuario es solo por consola.
+Usuarios:
+- Persona que ejecuta el programa de ejemplo: quiere ver por consola cada petición armada y su documentación JSON.
+- Persona desarrolladora que mantiene el módulo: quiere poder sumar nuevos tipos de petición y nuevas representaciones del resultado sin romper lo existente.
 
-3. Un solo patrón protagonista: se aplica únicamente el patrón indicado en el plan, sin otros patrones salvo que el plan los declare como colaboradores imprescindibles y sin frameworks.
+Historias de usuario:
+1. Como persona que ejecuta el ejemplo, quiero ver por consola una petición GET armada, con su método, URL, encabezados y sin cuerpo.
+2. Como persona que ejecuta el ejemplo, quiero ver por consola una petición POST armada, con su método, URL, encabezados y cuerpo.
+3. Como persona que ejecuta el ejemplo, quiero ver por consola la documentación en formato JSON de cada tipo de petición, con su endpoint, método, nombres de los encabezados requeridos y un ejemplo de cuerpo (en el JSON, si la petición no tiene cuerpo, el ejemplo de cuerpo es null).
+4. Como persona desarrolladora que mantiene el módulo, quiero poder sumar un nuevo tipo de petición, o nuevas representaciones del resultado (por ejemplo, otro formato de documentación), sin modificar el armado de los tipos ya soportados.
+5. Como persona desarrolladora que mantiene el módulo, quiero que el mismo proceso de armado sirva tanto para obtener la petición como para obtener su documentación, sin duplicar los pasos de armado.
 
-4. Lenguaje y herramientas: Java 17 o superior, sin dependencias externas ni herramientas de build, salvo que el plan lo justifique explícitamente, y sin usar clases ni métodos obsoletos de la biblioteca estándar.
+Datos de los dos tipos de petición:
+- GET: URL https://api.example.com/users, encabezado Accept: application/json, sin cuerpo.
+- POST: URL https://api.example.com/users, encabezado Content-Type: application/json, cuerpo {"name": "Camila", "age": 24, "city": "Mar del Plata"}.
 
-5. Anti-sobrediseño: no agregar clases, interfaces, utilidades ni configuración que no sean estrictamente necesarias para cumplir la especificación.
+El programa principal arma primero la petición GET y luego la petición POST. Para cada una muestra por consola un título que identifica el tipo, la petición armada y su documentación JSON, en ese orden. El sitio https://api.example.com es solo texto de ejemplo: no se realiza ninguna conexión.
 
-6. Tests: en esta versión no se escriben tests automatizados ni se agregan frameworks de testing, y la verificación se hace ejecutando el programa y revisando la salida por consola.
+Fuera de alcance: envío real de peticiones, implementación de endpoints, servidores o APIs reales, interfaz gráfica, validación del contenido de la URL o del cuerpo, métodos distintos de GET y POST, lectura de datos desde archivos o desde el usuario, tests automatizados.
 
-7. Idioma: todos los artefactos (constitution, spec, plan, tasks) y los comentarios del código se redactan en español, y los nombres de clases, métodos y variables se escriben en inglés.
+Criterios de éxito:
+- Al ejecutar el programa se ven en consola, correctamente identificadas, las dos peticiones armadas y la documentación JSON de cada una.
+- La documentación de cada petición tiene formato JSON válido, incluyendo el cuerpo de ejemplo con sus comillas correctamente escapadas.
+- Sumar un tipo de petición nuevo requiere solo agregar código nuevo para ese tipo, sin cambiar el armado de los tipos existentes.
+- Sumar una nueva representación del resultado requiere solo agregar código nuevo para esa representación, sin cambiar el armado de las peticiones.
+- Obtener la petición y obtener su documentación usan el mismo proceso de armado.
 
-8. Manejo de errores: si el caso de uso puede fallar, los errores se señalan con excepciones estándar de Java (sin crear clases personalizadas) y se capturan de forma específica en un único lugar, el programa principal, que muestra un mensaje claro por consola y continúa con la siguiente operación, sin catch vacíos, sin capturar Exception genérica y sin mostrar stack traces, y si el caso no puede fallar no se agrega manejo de errores.
-
-9. Roles visibles: cada clase tiene un nombre que refleja su rol en el patrón y un comentario breve que lo explica, para poder ubicar el patrón sin leer todo el código.
-
-10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
+No dejes marcas [NEEDS CLARIFICATION]: si algo no está definido, asume la opción más simple y documenta la suposición.
 ```
-> **Detalle sobre la ejecución:** **Modelo de lenguaje** `Copilot Fusion (mai-code-2-flash)` • **Tiempo de ejecución** 57s • **Créditos consumidos** 0,7.
+
+### Prompt `Plan`
+
+```text
+/speckit-plan Stack técnico: Java 17+, sin paquetes (sin declaración package), sin dependencias externas ni herramientas de build. Se compila con javac y se ejecuta con java desde la raíz del proyecto. El JSON de la documentación se arma a mano con concatenación de texto, sin librerías.
+
+Patrón de diseño obligatorio: Builder, con Director. Roles:
+- Builder (interfaz): Builder, con los métodos "void setUrl(String url)", "void setMethod(HttpMethod method)", "void addHeader(String name, String value)" y "void setBody(String body)". No declara un método para obtener el resultado, porque cada builder concreto produce un producto de tipo distinto.
+- Producto 1: HttpRequest, con atributos final y sin métodos que los modifiquen, con url, method, headers (Map<String, String>) y body. Se crea con un constructor que recibe los cuatro valores. Su toString devuelve el método y la URL en la primera línea, luego "Headers: " con los encabezados y luego "Body: " con el cuerpo, cada uno en su propia línea. Si el cuerpo es null, la línea Body muestra "sin cuerpo".
+- Producto 2: ApiDocEntry, con atributos final y sin métodos que los modifiquen, con endpoint, method, requiredHeaders (List<String> con solo los nombres de los encabezados) y bodyExample. Se crea con un constructor que recibe los cuatro valores. Su toString devuelve un objeto JSON con esos cuatro campos, armado a mano: endpoint, method y bodyExample se escriben como texto entre comillas dobles, y requiredHeaders como arreglo JSON de textos entre comillas dobles. El bodyExample se escribe con las comillas dobles internas escapadas, y si es null se escribe null sin comillas.
+- Builders concretos, cada uno en su propio archivo: HttpRequestBuilder (acumula los datos y expone "HttpRequest getResult()") y ApiDocBuilder (acumula los datos y expone "ApiDocEntry getResult()"). El método addHeader de HttpRequestBuilder guarda nombre y valor en un HashMap, y el de ApiDocBuilder guarda solo el nombre. El setUrl de ApiDocBuilder guarda la URL como endpoint y su setBody guarda el cuerpo como bodyExample.
+- Director: Director, con los métodos "void constructGETRequest(Builder builder)" y "void constructPOSTRequest(Builder builder)", que llaman a los métodos del Builder en un orden fijo con los datos de la spec. Solo conoce la interfaz Builder, nunca un builder concreto, y no usa instanceof ni condicionales según el builder recibido. El GET no llama a setBody.
+- Tipo de apoyo: HttpMethod, un enum con GET y POST. No es parte del patrón.
+- Cliente: Main, que crea un Director y, para cada tipo de petición (GET y luego POST), crea un HttpRequestBuilder y un ApiDocBuilder nuevos (no se reutilizan, porque acumulan estado). Le pasa cada uno al Director por separado, usando el mismo método del Director para ese tipo de petición, y obtiene los resultados con getResult. Muestra con System.out.println un título que identifica el tipo de petición, luego la petición y luego su documentación JSON.
+
+Este caso no puede fallar: todos los datos son fijos y no hay entrada del usuario ni acceso a archivos, por lo que no se agrega manejo de errores ni try/catch.
+
+Estructura de archivos:
+- src/Main.java, src/Builder.java, src/HttpMethod.java, src/HttpRequest.java, src/ApiDocEntry.java, src/HttpRequestBuilder.java, src/ApiDocBuilder.java, src/Director.java
+
+Para agregar un tipo de petición nuevo solo debe hacer falta un método nuevo en Director (y el valor correspondiente en HttpMethod) y su llamada en Main. Para agregar una representación nueva del resultado solo debe hacer falta un producto nuevo y un builder concreto nuevo que implemente Builder.
+
+Al finalizar la implementación, compilar y ejecutar Main para comprobar que funciona.
+```
+
+### Prompt `Tasks`
+
+```text
+/speckit-tasks Generá la lista de tareas para implementar el plan completo. No incluyas tareas de tests ni de documentación externa (README, guías); los comentarios en el código sí se incluyen, según la constitution.
+```
+
+### Prompt `Implement`
+```text
+/speckit-implement Implementá todas las tareas de tasks.md.
+```
+
+
+## 3. Puntos de verificación 
+Se verificó que el código generado cumpla con los siguientes criterios:
+* [X]	**Polimorfismo:** el director arma cada variante del objeto a construir (en este caso, las peticiones GET y POST) invocando los pasos de construcción en el orden correcto a través de la interfaz, sin crear productos, sin conocer su estructura interna y sin condicionales según el constructor concreto recibido. De esta manera, el mismo director produce distintos productos según el constructor concreto recibido (en este caso, la petición armada o su documentación JSON). El producto se obtiene del constructor concreto y no del director.
+* [X]	**Contrato y encapsulación:** existe una interfaz común con los pasos de construcción (en este caso, para asignar la URL, el método y el cuerpo, y para agregar los encabezados) y cada constructor concreto se encapsula en su propia clase. Cada producto tiene atributos `final`, no ofrece métodos para modificarlo y se crea en un solo paso, al llamar al método de obtención del resultado.
+* [X]	**Acoplamiento a la abstracción:** el director solo referencia la interfaz, mientras que la creación de los constructores concretos, del director y la obtención de los productos se realizan en el cliente. Además, el cliente crea un constructor nuevo por cada objeto a construir (en este caso, cada petición y cada documentación) porque los constructores acumulan estado, entonces reutilizar uno arrastraría datos del objeto anterior al producto siguiente (como los encabezados o el cuerpo). 
+* [X]	**Extensibilidad:** agregar una nueva variante del objeto a construir (por ejemplo, un nuevo método HTTP como PUT o DELETE) requiere un método nuevo en el director (y, en este caso, su valor en el *enum*) y su invocación en el cliente, sin modificar el armado de las variantes existentes ni los constructores concretos. Agregar una nueva representación del resultado requiere un producto y un constructor concreto nuevos, y su uso en el cliente, sin modificar el director.
+* [X]	**Comportamiento esperado:** la ejecución del cliente produce el resultado esperado para cada variante y para cada representación (en este caso, la petición armada y su documentación JSON, para GET y para POST), y cada producto refleja únicamente los datos de su variante, sin restos de otras construcciones (en este caso, el GET no muestra encabezados ni cuerpo del POST).
+
+## 4. Salida por consola
+Resultado de ejecutar `java -cp out Main`:
+```bash
+output
+```
+
+## 4. Diagrama UML
+
+![Diagrama UML Strategy](./docs/uml-builder.png)
