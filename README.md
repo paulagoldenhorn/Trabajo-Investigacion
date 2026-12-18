@@ -88,7 +88,6 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 /speckit-implement Implementá todas las tareas de tasks.md.
 ```
 
-
 ## 3. Puntos de verificación 
 Se verificó que el código generado cumpla con los siguientes criterios:
 * [X]	**Polimorfismo:** el director arma cada variante del objeto a construir (en este caso, las peticiones GET y POST) invocando los pasos de construcción en el orden correcto a través de la interfaz, sin crear productos, sin conocer su estructura interna y sin condicionales según el constructor concreto recibido. De esta manera, el mismo director produce distintos productos según el constructor concreto recibido (en este caso, la petición armada o su documentación JSON). El producto se obtiene del constructor concreto y no del director.
@@ -112,6 +111,15 @@ Body: {"name": "Camila", "age": 24, "city": "Mar del Plata"}
 {"endpoint":"https://api.example.com/users","method":"POST","requiredHeaders":["Content-Type"],"bodyExample":"{\"name\": \"Camila\", \"age\": 24, \"city\": \"Mar del Plata\"}"}
 ```
 
-## 4. Diagrama UML
+## 5. Diagrama UML
 
 ![Diagrama UML Strategy](./docs/uml-builder.png)
+
+## 6. Desviaciones respecto de lo pedido
+**Empeoramientos**
+*	En la clase `ApiDocEntry` se creó un método `escapeJson` con un `switch` de siete casos, mucho más de lo pedido. Además, se aplica al atributo `endpoint`, a cada encabezado y al cuerpo de la documentación. El plan solo pedía escapar las comillas dobles del cuerpo y dejar el resto de los valores sin escapar. Esto contradice la regla 5 de la constitución ("anti-sobrediseño").
+
+**Mejoras**
+*	Los constructores de `HttpRequest` y `ApiDocEntry` copian las colecciones de encabezados y las envuelven en colecciones no modificables. Aunque no se pidió, refuerza la inmutabilidad.
+*	Se usó `LinkedHashMap` en lugar del `HashMap` indicado. Es una mejora porque así conserva el orden de inserción al iterar, de modo que la salida mantiene siempre el mismo orden.
+
