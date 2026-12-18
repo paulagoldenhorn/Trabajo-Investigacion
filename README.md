@@ -82,7 +82,6 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 /speckit-implement Implementá todas las tareas de tasks.md.
 ```
 
-
 ## 3. Puntos de verificación 
 Se verificó que el código generado cumpla con los siguientes criterios:
 * [X]	**Polimorfismo:** el contexto no contiene condicionales por tipo para elegir el algoritmo; resuelve y delega en la estrategia correspondiente a partir de un criterio de selección (en este caso, la extensión del archivo).
@@ -120,6 +119,6 @@ Archivo: data/ejemplo.json
 }
 ```
 
-## 4. Diagrama UML
+## 5. Diagrama UML
 
 ![Diagrama UML Strategy](./docs/uml-strategy.png)
