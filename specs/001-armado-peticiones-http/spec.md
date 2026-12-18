@@ -21,7 +21,6 @@ Como persona que ejecuta el ejemplo, quiero ver una petición GET armada para co
 **Escenarios de aceptación**:
 
 1. **Dado** el ejemplo listo para ejecutarse, **cuando** se arma la petición GET, **entonces** se muestra `GET https://api.example.com/users` con `Accept: application/json` y sin cuerpo.
-2. **Dada** la petición GET armada, **cuando** se muestra su documentación, **entonces** el ejemplo de cuerpo figura como `null`.
 
 ### Historia de usuario 2 - Consultar una petición POST (Prioridad: P1)
 
