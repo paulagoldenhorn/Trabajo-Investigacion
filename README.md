@@ -14,8 +14,8 @@
 | **Specify** | Copilot Fusion (gpt-6-luna) | 00m 56s | 1,3 
 | **Plan** | Copilot Fusion (gpt-6-luna) | 02m 27s | 2,4 
 | **Tasks** | Copilot Fusion (gpt-6-luna) | 02m 14s | 2,4 
-| **Implement** | model | 00m 00s | 0,0 
-| **Total** | - | **00m 00** | **0,0**
+| **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 31s | 2,0 
+| **Total** | - | **07m 08s** | **8,1**
 
 ### Prompt `Specify`
 
@@ -100,7 +100,16 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
 ```bash
-output
+=== Petición GET ===
+GET https://api.example.com/users
+Headers: {Accept=application/json}
+Body: sin cuerpo
+{"endpoint":"https://api.example.com/users","method":"GET","requiredHeaders":["Accept"],"bodyExample":null}
+=== Petición POST ===
+POST https://api.example.com/users
+Headers: {Content-Type=application/json}
+Body: {"name": "Camila", "age": 24, "city": "Mar del Plata"}
+{"endpoint":"https://api.example.com/users","method":"POST","requiredHeaders":["Content-Type"],"bodyExample":"{\"name\": \"Camila\", \"age\": 24, \"city\": \"Mar del Plata\"}"}
 ```
 
 ## 4. Diagrama UML
