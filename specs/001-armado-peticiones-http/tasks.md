@@ -14,14 +14,14 @@
 
 **Objetivo**: preparar la estructura fuente indicada en el plan, sin añadir herramientas de build ni dependencias.
 
-- [ ] T001 Crear el directorio fuente `src/` para las ocho clases Java descritas en `specs/001-armado-peticiones-http/plan.md`.
+- [X] T001 Crear el directorio fuente `src/` para las ocho clases Java descritas en `specs/001-armado-peticiones-http/plan.md`.
 
 ## Fase 2: Fundamentos compartidos
 
 **Objetivo**: definir los pasos comunes y el tipo de método que necesitan las historias de usuario.
 
-- [ ] T002 [P] Crear la interfaz `Builder` en `src/Builder.java` con `void setUrl(String url)`, `void setMethod(HttpMethod method)`, `void addHeader(String name, String value)` y `void setBody(String body)`; no agregar `getResult()` a la interfaz e incluir un comentario breve en español que identifique su rol.
-- [ ] T003 [P] Crear el enum `HttpMethod` en `src/HttpMethod.java` con los valores `GET` y `POST`, sin declaración `package`, e incluir un comentario breve en español que identifique su rol de apoyo.
+- [X] T002 [P] Crear la interfaz `Builder` en `src/Builder.java` con `void setUrl(String url)`, `void setMethod(HttpMethod method)`, `void addHeader(String name, String value)` y `void setBody(String body)`; no agregar `getResult()` a la interfaz e incluir un comentario breve en español que identifique su rol.
+- [X] T003 [P] Crear el enum `HttpMethod` en `src/HttpMethod.java` con los valores `GET` y `POST`, sin declaración `package`, e incluir un comentario breve en español que identifique su rol de apoyo.
 
 **Punto de control**: la interfaz común y el enum están definidos; no se han agregado dependencias ni herramientas de build.
 
@@ -33,10 +33,10 @@
 
 ### Implementación
 
-- [ ] T004 [P] [US1] Crear el producto `HttpRequest` en `src/HttpRequest.java` con campos `final` `url`, `method`, `headers` y `body`, constructor de cuatro valores, copia no modificable de `headers`, sin métodos de mutación, `toString()` con método/URL, `Headers: ` y `Body: ` en líneas separadas, y `sin cuerpo` para cuerpo `null`; incluir un comentario breve en español sobre el rol del producto.
-- [ ] T005 [P] [US1] Crear `HttpRequestBuilder` en `src/HttpRequestBuilder.java` implementando `Builder`; acumular URL, método, cuerpo y encabezados en un `HashMap<String, String>`, guardar en `addHeader` nombre y valor, e implementar `HttpRequest getResult()`; incluir un comentario breve en español sobre el rol del builder.
-- [ ] T006 [P] [US1] Crear `Director` en `src/Director.java` con `void constructGETRequest(Builder builder)`; definir en orden la URL `https://api.example.com/users`, método `GET` y encabezado `Accept: application/json`, sin llamar a `setBody`; incluir un comentario breve en español sobre el rol del Director.
-- [ ] T007 [US1] Crear `Main` en `src/Main.java` para instanciar el Director y un `HttpRequestBuilder` nuevo, construir GET y mostrar con `System.out.println` un título que lo identifique seguido por la petición; incluir un comentario breve en español sobre el rol del cliente.
+- [X] T004 [P] [US1] Crear el producto `HttpRequest` en `src/HttpRequest.java` con campos `final` `url`, `method`, `headers` y `body`, constructor de cuatro valores, copia no modificable de `headers`, sin métodos de mutación, `toString()` con método/URL, `Headers: ` y `Body: ` en líneas separadas, y `sin cuerpo` para cuerpo `null`; incluir un comentario breve en español sobre el rol del producto.
+- [X] T005 [P] [US1] Crear `HttpRequestBuilder` en `src/HttpRequestBuilder.java` implementando `Builder`; acumular URL, método, cuerpo y encabezados en un `HashMap<String, String>`, guardar en `addHeader` nombre y valor, e implementar `HttpRequest getResult()`; incluir un comentario breve en español sobre el rol del builder.
+- [X] T006 [P] [US1] Crear `Director` en `src/Director.java` con `void constructGETRequest(Builder builder)`; definir en orden la URL `https://api.example.com/users`, método `GET` y encabezado `Accept: application/json`, sin llamar a `setBody`; incluir un comentario breve en español sobre el rol del Director.
+- [X] T007 [US1] Crear `Main` en `src/Main.java` para instanciar el Director y un `HttpRequestBuilder` nuevo, construir GET y mostrar con `System.out.println` un título que lo identifique seguido por la petición; incluir un comentario breve en español sobre el rol del cliente.
 
 **Punto de control**: GET se puede construir y mostrar independientemente, sin conexión de red.
 
@@ -48,8 +48,8 @@
 
 ### Implementación
 
-- [ ] T008 [US2] Agregar a `src/Director.java` `void constructPOSTRequest(Builder builder)` con URL `https://api.example.com/users`, método `POST`, encabezado `Content-Type: application/json` y cuerpo `{"name": "Camila", "age": 24, "city": "Mar del Plata"}`; mantener el método GET separado y no inspeccionar el tipo concreto de builder.
-- [ ] T009 [US2] Actualizar `src/Main.java` para crear un `HttpRequestBuilder` nuevo para POST, llamar `constructPOSTRequest`, obtener el producto y mostrar título y petición después de la sección GET, sin reutilizar el builder GET.
+- [X] T008 [US2] Agregar a `src/Director.java` `void constructPOSTRequest(Builder builder)` con URL `https://api.example.com/users`, método `POST`, encabezado `Content-Type: application/json` y cuerpo `{"name": "Camila", "age": 24, "city": "Mar del Plata"}`; mantener el método GET separado y no inspeccionar el tipo concreto de builder.
+- [X] T009 [US2] Actualizar `src/Main.java` para crear un `HttpRequestBuilder` nuevo para POST, llamar `constructPOSTRequest`, obtener el producto y mostrar título y petición después de la sección GET, sin reutilizar el builder GET.
 
 **Punto de control**: GET y POST se muestran en ese orden, cada uno con su propio estado de construcción.
 
@@ -61,9 +61,9 @@
 
 ### Implementación
 
-- [ ] T010 [US3] Crear el producto `ApiDocEntry` en `src/ApiDocEntry.java` con campos `final` `endpoint`, `method`, `requiredHeaders` y `bodyExample`, constructor de cuatro valores, copia no modificable de la lista, sin métodos de mutación y `toString()` que concatene JSON con esos campos; representar encabezados como arreglo de nombres, el cuerpo ausente como `null` sin comillas y las cadenas con escape JSON para comillas, barras inversas y caracteres de control; incluir un comentario breve en español sobre el rol del producto.
-- [ ] T011 [US3] Crear `ApiDocBuilder` en `src/ApiDocBuilder.java` implementando `Builder`; acumular la URL como endpoint, el método, solo el nombre de cada encabezado en una lista y el cuerpo opcional; implementar `ApiDocEntry getResult()` e incluir un comentario breve en español sobre el rol del builder.
-- [ ] T012 [US3] Actualizar `src/Main.java` para construir también la documentación GET y POST con instancias nuevas de `ApiDocBuilder`, pasando cada builder al mismo método GET o POST del Director usado para su petición; imprimir para cada tipo título, `HttpRequest` y `ApiDocEntry` en ese orden, sin reutilizar builders.
+- [X] T010 [US3] Crear el producto `ApiDocEntry` en `src/ApiDocEntry.java` con campos `final` `endpoint`, `method`, `requiredHeaders` y `bodyExample`, constructor de cuatro valores, copia no modificable de la lista, sin métodos de mutación y `toString()` que concatene JSON con esos campos; representar encabezados como arreglo de nombres, el cuerpo ausente como `null` sin comillas y las cadenas con escape JSON para comillas, barras inversas y caracteres de control; incluir un comentario breve en español sobre el rol del producto.
+- [X] T011 [US3] Crear `ApiDocBuilder` en `src/ApiDocBuilder.java` implementando `Builder`; acumular la URL como endpoint, el método, solo el nombre de cada encabezado en una lista y el cuerpo opcional; implementar `ApiDocEntry getResult()` e incluir un comentario breve en español sobre el rol del builder.
+- [X] T012 [US3] Actualizar `src/Main.java` para construir también la documentación GET y POST con instancias nuevas de `ApiDocBuilder`, pasando cada builder al mismo método GET o POST del Director usado para su petición; imprimir para cada tipo título, `HttpRequest` y `ApiDocEntry` en ese orden, sin reutilizar builders.
 
 **Punto de control**: los dos documentos son JSON válidos y corresponden a los mismos datos usados para construir sus respectivas peticiones.
 
@@ -75,7 +75,7 @@
 
 ### Implementación
 
-- [ ] T013 [US4] Refinar el comentario de rol en `src/Director.java` para explicar en español que el Director depende solo de `Builder` y que un tipo futuro se incorpora con un método de construcción nuevo, manteniendo GET y POST separados y sin `instanceof` ni condicionales por builder.
+- [X] T013 [US4] Refinar el comentario de rol en `src/Director.java` para explicar en español que el Director depende solo de `Builder` y que un tipo futuro se incorpora con un método de construcción nuevo, manteniendo GET y POST separados y sin `instanceof` ni condicionales por builder.
 
 **Punto de control**: la extensión futura no requiere cambiar los pasos comunes ni el código de los tipos ya definidos.
 
@@ -87,7 +87,7 @@
 
 ### Implementación
 
-- [ ] T014 [US5] Refinar el comentario de rol en `src/Builder.java` para aclarar en español que cada builder concreto puede producir un producto distinto y que la obtención de resultado pertenece al builder concreto, sin agregar `getResult()` a la interfaz ni modificar los pasos comunes.
+- [X] T014 [US5] Refinar el comentario de rol en `src/Builder.java` para aclarar en español que cada builder concreto puede producir un producto distinto y que la obtención de resultado pertenece al builder concreto, sin agregar `getResult()` a la interfaz ni modificar los pasos comunes.
 
 **Punto de control**: la representación JSON y cualquier representación futura quedan desacopladas del proceso de armado.
 
@@ -95,7 +95,7 @@
 
 **Objetivo**: compilar y ejecutar el escenario completo según lo solicitado, sin añadir pruebas automatizadas.
 
-- [ ] T015 Compilar y ejecutar `src/Main.java` junto con las otras siete clases desde la raíz usando `javac` y `java`, siguiendo los comandos de `specs/001-armado-peticiones-http/quickstart.md`; confirmar visualmente orden, datos, JSON válido y ausencia de envío de solicitudes.
+- [X] T015 Compilar y ejecutar `src/Main.java` junto con las otras siete clases desde la raíz usando `javac` y `java`, siguiendo los comandos de `specs/001-armado-peticiones-http/quickstart.md`; confirmar visualmente orden, datos, JSON válido y ausencia de envío de solicitudes.
 
 ## Dependencias y orden de ejecución
 
