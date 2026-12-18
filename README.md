@@ -121,5 +121,5 @@ Body: {"name": "Camila", "age": 24, "city": "Mar del Plata"}
 
 **Mejoras**
 *	Los constructores de `HttpRequest` y `ApiDocEntry` copian las colecciones de encabezados y las envuelven en colecciones no modificables. Aunque no se pidió, refuerza la inmutabilidad.
-*	Se usó `LinkedHashMap` en lugar del `HashMap` indicado. Es una mejora porque así conserva el orden de inserción al iterar, de modo que la salida mantiene siempre el mismo orden.
+*	En el atributo de encabezados de `HttpRequestBuilder` se usó `LinkedHashMap` en lugar del `HashMap` indicado. Es una mejora porque así conserva el orden de inserción al iterar, de modo que la salida mantiene siempre el mismo orden.
 
