@@ -8,9 +8,9 @@ La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit
 
 * **Patrones de comportamiento**
   * [Strategy](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/strategy)
-* **Patrones estructurales**
-  * [Builder](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/builder)
 * **Patrones creacionales**
+  * [Builder](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/builder)
+* **Patrones estructurales**
 
 ## Parámetros del entorno
 
