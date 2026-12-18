@@ -1,7 +1,9 @@
 # Lista de calidad de especificación: Armado de peticiones HTTP
 
-**Propósito**: Validar la integridad y calidad de la especificación antes de proceder a la planificación  
-**Creada**: 2026-12-18  
+**Propósito**: Validar la integridad y calidad de la especificación antes de proceder a la planificación
+
+**Creada**: 2026-12-18
+
 **Funcionalidad**: [spec.md](../spec.md)
 
 ## Calidad del contenido
@@ -31,4 +33,4 @@
 
 ## Notas
 
-- Revisión completada: los requisitos funcionales se vinculan con escenarios de aceptación y criterios de éxito. Las decisiones no especificadas sobre el esquema JSON y la forma del ejemplo POST están registradas como suposiciones.
+- Revisión completada: los requisitos funcionales se vinculan con escenarios de aceptación y criterios de éxito. El esquema JSON y la forma del ejemplo POST quedan definidos en los requisitos y el contrato de consola.

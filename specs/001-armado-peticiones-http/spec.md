@@ -46,7 +46,7 @@ Como persona que ejecuta el ejemplo, quiero consultar documentación JSON de cad
 
 **Escenarios de aceptación**:
 
-1. **Dado** el resultado del ejemplo, **cuando** se revisa la documentación GET, **entonces** contiene el endpoint, el método `GET`, el nombre `Accept` y `body_example` con valor `null`.
+1. **Dado** el resultado del ejemplo, **cuando** se revisa la documentación GET, **entonces** contiene el endpoint, el método `GET`, el nombre `Accept` y `bodyExample` con valor `null`.
 2. **Dado** el resultado del ejemplo, **cuando** se revisa la documentación POST, **entonces** contiene el endpoint, el método `POST`, el nombre `Content-Type` y el cuerpo de ejemplo indicado.
 3. **Dada** cualquiera de las documentaciones, **cuando** se interpreta como JSON, **entonces** es válida y las comillas del cuerpo de ejemplo POST están correctamente representadas.
 
@@ -91,8 +91,8 @@ Como persona desarrolladora que mantiene el módulo, quiero sumar representacion
 - **FR-002**: El ejemplo DEBE armar una petición POST con URL `https://api.example.com/users`, encabezado `Content-Type: application/json` y cuerpo `{"name": "Camila", "age": 24, "city": "Mar del Plata"}`.
 - **FR-003**: El programa principal DEBE mostrar primero la petición GET y luego la POST. Para cada petición DEBE mostrar un título que identifique el tipo, la petición armada y su documentación JSON, en ese orden.
 - **FR-004**: La petición armada mostrada DEBE identificar el método, la URL, los encabezados y el cuerpo cuando exista; para GET DEBE indicar claramente que no hay cuerpo.
-- **FR-005**: La documentación de cada petición DEBE ser un objeto JSON con `endpoint`, `method`, `required_headers` y `body_example`. `required_headers` DEBE contener los nombres de encabezado requeridos, sin exigir que incluya sus valores.
-- **FR-006**: La documentación GET DEBE incluir `body_example` con valor JSON `null`. La documentación POST DEBE incluir como ejemplo el cuerpo POST especificado.
+- **FR-005**: La documentación de cada petición DEBE ser un objeto JSON con `endpoint`, `method`, `requiredHeaders` y `bodyExample`. `requiredHeaders` DEBE contener los nombres de encabezado requeridos, sin exigir que incluya sus valores.
+- **FR-006**: La documentación GET DEBE incluir `bodyExample` con valor JSON `null`. La documentación POST DEBE incluir `bodyExample` como una cadena con el texto del cuerpo POST especificado.
 - **FR-007**: La documentación DEBE ser JSON válido y conservar el contenido del ejemplo del cuerpo, incluidas sus comillas, al interpretarse.
 - **FR-008**: Las peticiones DEBEN limitarse a su construcción y presentación por consola; el programa NO DEBE enviarlas ni conectarse a ningún servidor.
 - **FR-009**: La petición armada y su documentación DEBEN derivarse de los mismos datos de petición y del mismo proceso de armado, de modo que ambos resultados sean coherentes y no requieran repetir el armado.
@@ -110,15 +110,13 @@ Como persona desarrolladora que mantiene el módulo, quiero sumar representacion
 ### Resultados medibles
 
 - **SC-001**: En una ejecución completa se muestran exactamente dos secciones de petición, GET antes de POST, y cada sección presenta título, petición y documentación en el orden requerido.
-- **SC-002**: El 100 % de las documentaciones mostradas se interpreta como JSON válido y contiene `endpoint`, `method`, `required_headers` y `body_example`.
+- **SC-002**: El 100 % de las documentaciones mostradas se interpreta como JSON válido y contiene `endpoint`, `method`, `requiredHeaders` y `bodyExample`.
 - **SC-003**: Los valores de URL, encabezados y cuerpo mostrados coinciden exactamente con los datos especificados; GET documenta cuerpo `null` y POST conserva los tres valores del cuerpo.
 - **SC-004**: La ejecución del ejemplo no envía peticiones ni establece conexiones a servidores.
 - **SC-005**: Una revisión de un cambio que incorpora un nuevo tipo o una nueva representación confirma que las definiciones existentes y el proceso común de armado no necesitan modificaciones.
 
 ## Suposiciones
 
-- La documentación de cada tipo se presenta como un objeto JSON con los nombres de campo `endpoint`, `method`, `required_headers` y `body_example`, ya que no se definió un esquema distinto.
-- El cuerpo de ejemplo POST se representa dentro de la documentación como una cadena que contiene el texto JSON del cuerpo; GET usa el valor JSON nulo. Así, las comillas internas del cuerpo quedan escapadas en el documento JSON.
 - El título identifica cada sección como GET o POST; no se requiere una redacción literal específica para los títulos.
 - Las futuras ampliaciones se describen como objetivo de extensibilidad, pero esta versión incluye únicamente GET y POST.
 - No se requieren conexiones, servicios externos ni lectura de datos de archivos o de la persona usuaria.
