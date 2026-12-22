@@ -146,11 +146,11 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 
 ## 3. Puntos de verificación 
 Se verificó que el código generado cumpla con los siguientes criterios:
-* [X]	**Polimorfismo:** 
-* [X]	**Contrato y encapsulación:** 
-* [X]	**Acoplamiento a la abstracción:** 
-* [X]	**Extensibilidad:** 
-* [X]	**Comportamiento esperado:** 
+* [X]	**Polimorfismo:** el cliente invoca siempre la operación de la interfaz objetivo, sin condicionales por tipo de servicio. Cada implementación de la interfaz, sea una clase ya compatible o un adaptador, resuelve la operación a su manera (en este caso, el notificador por email y el adaptador de WhatsApp resuelven el envío de la notificación).
+* [X]	**Contrato y encapsulación:** existe una interfaz objetivo común con la operación principal (en este caso, el envío de la notificación), y toda la traducción hacia el adaptable queda encapsulada en el adaptador, sin modificar al adaptable (como la conversión del teléfono a número, el armado de los parámetros de la plantilla y la conversión del código de error en excepción, para el adaptador de WhatsApp).
+* [X]	**Acoplamiento a la abstracción:** el cliente solo referencia la interfaz objetivo (nunca adaptadores ni adaptables), el adaptable es utilizado únicamente por su adaptador, y la creación y composición de los objetos se realizan en el programa principal.
+* [X]	**Extensibilidad:** incorporar un nuevo servicio con interfaz incompatible requiere crear un adaptador que implemente la interfaz objetivo y registrarlo en el programa principal, sin alterar el cliente, la interfaz objetivo, las implementaciones y adaptadores existentes, ni los adaptables.
+* [X]	**Comportamiento esperado:** la ejecución del programa principal produce el resultado esperado para los casos válidos y maneja de forma controlada y legible los casos inválidos, continuando siempre con el siguiente envío (en este caso, salida coherente por email y WhatsApp para el escenario correcto, mensaje claro por email inválido y mensaje claro por teléfono rechazado por WhatsApp).
 
 
 ## 4. Salida por consola
