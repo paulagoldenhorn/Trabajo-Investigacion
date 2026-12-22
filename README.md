@@ -9,20 +9,20 @@
 
 **Supuestos:** La aplicación ya cuenta con un módulo de notificaciones por email, compuesto por una interfaz de notificación, una clase que la implementa para enviar notificaciones por email y un servicio de envíos, que arma el mensaje y actúa como cliente de la interfaz:
 
+`src/Customer.java`
 ``` bash
-// src/Customer.java
 // Dato de apoyo: representa al cliente que recibe las notificaciones.
 public record Customer(String name, String email, String phone) {}
 ```
+`src/Notifier.java`
 ``` bash
-// src/Notifier.java
 // Target: interfaz que la aplicación usa para enviar notificaciones.
 public interface Notifier {
     void send(Customer customer, String message);
 }
 ```
+`src/EmailNotifier.java`
 ``` bash
-// src/EmailNotifier.java
 // Canal existente: implementa Notifier y envía por email (simulado por consola).
 public class EmailNotifier implements Notifier {
     @Override
@@ -34,8 +34,8 @@ public class EmailNotifier implements Notifier {
     }
 }
 ```
+`src/ShippingService.java`
 ``` bash
-// src/ShippingService.java
 // Client: arma el mensaje y lo envía a través de Notifier, sin conocer el canal.
 public class ShippingService {
     public void notifyStatus(Notifier notifier, Customer customer, String packageCode, String status) {
@@ -43,8 +43,8 @@ public class ShippingService {
     }
 }
 ```
+`src/Main.java`
 ``` bash
-/// src/Main.java
 // Programa principal: ejecuta la demostración y es el único lugar donde se capturan excepciones.
 public class Main {
     public static void main(String[] args) {
@@ -69,7 +69,7 @@ public class Main {
 | :--- | :--- | :--- | :--- |
 | **Specify** | modelo | 00m 00s | 0,0 
 | **Plan** | modelo | 00m 00s | 0,0 
-| **Tasks** modelo | 00m 00s | 0,0 
+| **Tasks** | modelo | 00m 00s | 0,0 
 | **Implement** | modelo | 00m 00s | 0,0 
 | **Total** | - | **00m 00s** | **0,0**
 
