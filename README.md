@@ -9,19 +9,19 @@
 
 **Supuestos:** La aplicación ya cuenta con un módulo de notificaciones por email, compuesto por una interfaz de notificación, una clase que la implementa para enviar notificaciones por email y un servicio de envíos, que arma el mensaje y actúa como cliente de la interfaz:
 
-`src/Customer.java`
+**`src/Customer.java`**
 ``` bash
 // Dato de apoyo: representa al cliente que recibe las notificaciones.
 public record Customer(String name, String email, String phone) {}
 ```
-`src/Notifier.java`
+**`src/Notifier.java`**
 ``` bash
 // Target: interfaz que la aplicación usa para enviar notificaciones.
 public interface Notifier {
     void send(Customer customer, String message);
 }
 ```
-`src/EmailNotifier.java`
+**`src/EmailNotifier.java`**
 ``` bash
 // Canal existente: implementa Notifier y envía por email (simulado por consola).
 public class EmailNotifier implements Notifier {
@@ -34,7 +34,7 @@ public class EmailNotifier implements Notifier {
     }
 }
 ```
-`src/ShippingService.java`
+**`src/ShippingService.java`**
 ``` bash
 // Client: arma el mensaje y lo envía a través de Notifier, sin conocer el canal.
 public class ShippingService {
@@ -43,7 +43,7 @@ public class ShippingService {
     }
 }
 ```
-`src/Main.java`
+**`src/Main.java`**
 ``` bash
 // Programa principal: ejecuta la demostración y es el único lugar donde se capturan excepciones.
 public class Main {
