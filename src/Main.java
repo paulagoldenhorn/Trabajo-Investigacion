@@ -7,10 +7,25 @@ public class Main {
     }
 
     private static void notifyCustomer(Customer customer, String packageCode, String status) {
+        ShippingService shippingService = new ShippingService();
+
         try {
-            new ShippingService().notifyStatus(new EmailNotifier(), customer, packageCode, status);
+            shippingService.notifyStatus(new EmailNotifier(), customer, packageCode, status);
         } catch (IllegalArgumentException e) {
-            System.out.println("[ERROR] " + customer.name() + " por email: " + e.getMessage());
+            System.out.println("[ERROR] " + customer.name() + " por canal email: " + e.getMessage());
+        }
+
+        try {
+            shippingService.notifyStatus(
+                new WhatsAppAdapter(new WhatsAppSdk()),
+                customer,
+                packageCode,
+                status
+            );
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR] " + customer.name() + " por canal WhatsApp: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println("[ERROR] " + customer.name() + " por canal WhatsApp: " + e.getMessage());
         }
     }
 }
