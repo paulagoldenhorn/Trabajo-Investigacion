@@ -1,5 +1,5 @@
 # Patrón *Adapter*
-![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Estructurales-green) 
+![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Estructurales-238716)
 
 ## 1. Descripción del caso de uso
 
