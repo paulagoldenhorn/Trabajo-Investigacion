@@ -67,11 +67,11 @@ public class Main {
 
 | Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
 | :--- | :--- | :--- | :--- |
-| **Specify** | modelo | 00m 00s | 0,0 
-| **Plan** | modelo | 00m 00s | 0,0 
-| **Tasks** | modelo | 00m 00s | 0,0 
-| **Implement** | modelo | 00m 00s | 0,0 
-| **Total** | - | **00m 00s** | **0,0**
+| **Specify** | Copilot Fusion (mai-code-2-flash) | 01m 38s | 1,3 
+| **Plan** | Copilot Fusion (mai-code-2-flash) | 01m 00s | 0,8 
+| **Tasks** | Copilot Fusion (mai-code-2-flash) | 01m 05s | 1,3 
+| **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 08s | 2,0 
+| **Total** | - | **04m 51s** | **5,4**
 
 ### Prompt `Specify`
 
@@ -156,9 +156,14 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
 ```bash
-
+[EMAIL] Para: pablo@hotmail.com | Hola Pablo, tu paquete PK-001 está: En camino
+[WHATSAPP] Teléfono: 5491155550001 | Plantilla: package_status | Parámetros: {message=Hola Pablo, tu paquete PK-001 está: En camino}
+[ERROR] Bautista por canal email: Dirección de email inválida: bauti.gmail.com
+[WHATSAPP] Teléfono: 5491155550002 | Plantilla: package_status | Parámetros: {message=Hola Bautista, tu paquete PK-002 está: Preparando}
+[EMAIL] Para: cata@outlook.com | Hola Catalina, tu paquete PK-003 está: Entregado
+[ERROR] Catalina por canal WhatsApp: Código de error del proveedor: 400
 ```
 
 ## 5. Diagrama UML
 
-![Diagrama UML Ada`ter](./docs/uml-adapter.png)
+![Diagrama UML Adapter](./docs/uml-adapter.png)
