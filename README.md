@@ -1,66 +1,164 @@
-# Trabajo de Investigación
+# Patrón *Adapter*
+![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Estructurales-green) 
 
-Este repositorio documenta el procedimiento y reúne los resultados de un trabajo de investigación sobre el desarrollo de software asistido por inteligencia artificial aplicando la metodología *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
+## 1. Descripción del caso de uso
 
-## Estructura de ramas del repositorio
+**Problema:** Un e-commerce cuenta con un módulo que notifica a sus clientes el estado del envío de sus paquetes. Actualmente, las notificaciones se envían por email, pero se desea sumar notificaciones por WhatsApp mediante un proveedor externo cuya interfaz es incompatible con la de la aplicación. Se busca incorporar el nuevo canal sin modificar la lógica de notificación existente ni el código del proveedor. El diseño también debe permitir agregar otros canales en el futuro, como SMS.
 
-La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
+**Solución:** Con el patrón `Adapter`, la interfaz actual de notificaciones es el objetivo y el proveedor de WhatsApp es el adaptable. El adaptador de WhatsApp, entonces, implementa la interfaz objetivo y traduce cada solicitud al formato del proveedor, de modo que la aplicación puede usarlo sin modificar ninguno de los dos.
 
-* **Patrones de comportamiento**
-  * [Strategy](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/strategy)
-* **Patrones creacionales**
-  * [Builder](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/builder)
-* **Patrones estructurales**
+**Supuestos:** La aplicación ya cuenta con un módulo de notificaciones por email, compuesto por una interfaz de notificación, una clase que la implementa para enviar notificaciones por email y un servicio de envíos, que arma el mensaje y actúa como cliente de la interfaz:
 
-## Parámetros del entorno
+``` bash
+// src/Customer.java
+// Dato de apoyo: representa al cliente que recibe las notificaciones.
+public record Customer(String name, String email, String phone) {}
+```
+``` bash
+// src/Notifier.java
+// Target: interfaz que la aplicación usa para enviar notificaciones.
+public interface Notifier {
+    void send(Customer customer, String message);
+}
+```
+``` bash
+// src/EmailNotifier.java
+// Canal existente: implementa Notifier y envía por email (simulado por consola).
+public class EmailNotifier implements Notifier {
+    @Override
+    public void send(Customer customer, String message) {
+        if (!customer.email().contains("@")) {
+            throw new IllegalArgumentException("Dirección de email inválida: " + customer.email());
+        }
+        System.out.println("[EMAIL] Para: " + customer.email() + " | " + message);
+    }
+}
+```
+``` bash
+// src/ShippingService.java
+// Client: arma el mensaje y lo envía a través de Notifier, sin conocer el canal.
+public class ShippingService {
+    public void notifyStatus(Notifier notifier, Customer customer, String packageCode, String status) {
+        notifier.send(customer, "Hola " + customer.name() + ", tu paquete " + packageCode + " está: " + status);
+    }
+}
+```
+``` bash
+/// src/Main.java
+// Programa principal: ejecuta la demostración y es el único lugar donde se capturan excepciones.
+public class Main {
+    public static void main(String[] args) {
+        notifyCustomer(new Customer("Pablo", "pablo@hotmail.com", "5491155550001"), "PK-001", "En camino");
+        notifyCustomer(new Customer("Bautista", "bauti.gmail.com", "5491155550002"), "PK-002", "Preparando");
+        notifyCustomer(new Customer("Catalina", "cata@outlook.com", "12345"), "PK-003", "Entregado");
+    }
 
-* **Etorno:** GitHub Codespaces.
-* **Herramienta SDD:** GitHub Spec Kit (`v1.2.2`)
-* **Agente:** GitHub Copilot (modo `Auto`).
-* **Modelo de lenguaje:** Selección automática en cada ejecución.
-
-## Inicialización del proyecto base (`main`)
-
-### 1. Inicializar GitHub Spec Kit
-
-Ejecutar en la terminal los siguientes comandos:
-
-```bash
-# 1. Instalación del gestor de paquetes y herramientas uv
-pip install uv
-
-# 2. Instalación de GitHub Spec Kit (versión 1.2.2) mediante uv
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.2
-
-# 3. Inicialización de Spec Kit en el directorio actual (raíz del repositorio), configurado para GitHub Copilot y scripts de shell sh (POSIX Shell (bash/zsh))
-specify init --here --integration co-pilot --script sh
+    private static void notifyCustomer(Customer customer, String packageCode, String status) {
+        try {
+            new ShippingService().notifyStatus(new EmailNotifier(), customer, packageCode, status);
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR] " + customer.name() + " por email: " + e.getMessage());
+        }
+    }
+}
 ```
 
-### 2. Crear la constitución del proyecto
+## 2. Registro de ejecución
 
-Ejecutar en la pestaña de chat el siguiente prompt:
+| Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
+| :--- | :--- | :--- | :--- |
+| **Specify** | modelo | 00m 00s | 0,0 
+| **Plan** | modelo | 00m 00s | 0,0 
+| **Tasks** modelo | 00m 00s | 0,0 
+| **Implement** | modelo | 00m 00s | 0,0 
+| **Total** | - | **00m 00s** | **0,0**
+
+### Prompt `Specify`
 
 ```text
-/speckit-constitution Crea los principios del proyecto con estas reglas:
+/speckit-specify Quiero sumar a un módulo de notificaciones de un e-commerce el envío por WhatsApp del estado de los paquetes. Actualmente, las notificaciones se envían por email, y el proveedor externo de WhatsApp tiene una interfaz incompatible con la de la aplicación.
 
-1. Simplicidad primero: el código debe ser fácil de leer, con clases cortas, nombres descriptivos y sin abstracciones innecesarias.
+Se espera que en el futuro se agreguen más canales (por ejemplo SMS), por lo que agregar un canal nuevo no debe obligar a modificar la lógica de notificación ni los canales existentes.
 
-2. Restricciones: no se implementan endpoints, servidores web, interfaces gráficas ni bases de datos, los sistemas externos que el caso requiera se simulan con clases propias y la interacción con el usuario es solo por consola.
+Usuarios:
+- Persona que ejecuta el programa de ejemplo: quiere ver por consola qué se envió por cada canal.
+- Persona desarrolladora que mantiene el módulo: quiere poder sumar nuevos canales.
 
-3. Un solo patrón protagonista: se aplica únicamente el patrón indicado en el plan, sin otros patrones salvo que el plan los declare como colaboradores imprescindibles y sin frameworks.
+Historias de usuario:
+1. Como cliente, quiero seguir recibiendo por email mi nombre, el código de mi paquete y su estado.
+2. Como cliente, quiero recibir esa misma información por WhatsApp.
+3. Como persona desarrolladora que mantiene el módulo, quiero incorporar un canal nuevo sin modificar la lógica de notificación, los canales existentes ni el código del proveedor.
+4. Como persona que ejecuta el ejemplo, quiero recibir un mensaje claro si un envío falla, y que los demás envíos se realicen igual.
 
-4. Lenguaje y herramientas: Java 17 o superior, sin dependencias externas ni herramientas de build, salvo que el plan lo justifique explícitamente, y sin usar clases ni métodos obsoletos de la biblioteca estándar.
+Contexto: el proyecto ya cuenta con el envío por email funcionando, cuyo comportamiento no debe cambiar. El proveedor de WhatsApp todavía no existe en el proyecto y se simula: muestra por consola los datos que recibe, recibe el teléfono como número y devuelve un código de error, en lugar de una excepción, si tiene menos de 10 dígitos.
 
-5. Anti-sobrediseño: no agregar clases, interfaces, utilidades ni configuración que no sean estrictamente necesarias para cumplir la especificación.
+El programa principal notifica en este orden, a cada cliente primero por email y después por WhatsApp:
+- Pablo, pablo@hotmail.com, 5491155550001, paquete PK-001, "En camino" (ambos envíos funcionan).
+- Bautista, bauti.gmail.com, 5491155550002, paquete PK-002, "Preparando" (falla el email).
+- Catalina, cata@outlook.com, 12345, paquete PK-003, "Entregado" (falla el WhatsApp).
 
-6. Tests: en esta versión no se escriben tests automatizados ni se agregan frameworks de testing, y la verificación se hace ejecutando el programa y revisando la salida por consola.
+Si un envío falla, muestra un mensaje claro que indica el cliente, el canal y el motivo, y continúa con el siguiente sin interrumpirse.
 
-7. Idioma: todos los artefactos (constitution, spec, plan, tasks) y los comentarios del código se redactan en español, y los nombres de clases, métodos y variables se escriben en inglés.
+Fuera de alcance: endpoints, APIs, interfaz gráfica, bases de datos, envío real, credenciales, reintentos, colas, tests automatizados.
 
-8. Manejo de errores: si el caso de uso puede fallar, los errores se señalan con excepciones estándar de Java (sin crear clases personalizadas) y se capturan de forma específica en un único lugar, el programa principal, que muestra un mensaje claro por consola y continúa con la siguiente operación, sin catch vacíos, sin capturar Exception genérica y sin mostrar stack traces, y si el caso no puede fallar no se agrega manejo de errores.
+Criterios de éxito:
+- Al ejecutar el programa se ve que ambos canales reciben el mismo mensaje.
+- Un envío fallido produce un mensaje claro y el programa no se rompe.
+- El envío por email funciona igual que antes.
+- Sumar un canal requiere solo agregar código nuevo para ese canal y registrarlo en el programa principal.
 
-9. Roles visibles: cada clase tiene un nombre que refleja su rol en el patrón y un comentario breve que lo explica, para poder ubicar el patrón sin leer todo el código.
-
-10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
+No dejes marcas [NEEDS CLARIFICATION]: si algo no está definido, asume la opción más simple y documenta la suposición.
 ```
-> **Detalle sobre la ejecución:** **Modelo de lenguaje** `Copilot Fusion (mai-code-2-flash)` • **Tiempo de ejecución** 57s • **Créditos consumidos** 0,7.
+
+### Prompt `Plan`
+
+```text
+/speckit-plan Antes de planificar, lee el código existente en src/. Stack técnico: Java 17+, sin paquetes (sin declaración package), sin dependencias externas ni herramientas de build. Se compila con "javac -d out src/*.java" y se ejecuta con "java -cp out Main" desde la raíz del proyecto.
+
+Patrón de diseño obligatorio: Adapter (adaptador de objetos, por composición). Roles:
+- Target (interfaz existente): Notifier, con el método "void send(Customer customer, String message)".
+- Client (existente): ShippingService, que arma el mensaje y solo conoce Notifier.
+- Canal existente: EmailNotifier, que ya implementa Notifier y no necesita adapter.
+- Adaptee (nuevo): WhatsAppSdk, simula la librería externa con "int sendTemplate(long phone, String templateId, Map<String, String> params)". Devuelve 400 si el teléfono tiene menos de 10 dígitos; si no, imprime los datos y devuelve 200.
+- Adapter (nuevo): WhatsAppAdapter, implementa Notifier, recibe un WhatsAppSdk, convierte el teléfono de String a long, arma los parámetros de la plantilla y, si el código no es 200, lanza IllegalStateException con el código. No captura excepciones. La plantilla se llama "package_status" y recibe un único parámetro "message" con el texto de la notificación.
+- Programa principal (existente): Main, que suma el envío por WhatsApp después del email. Sigue siendo el único lugar con try/catch: captura de forma específica IllegalArgumentException e IllegalStateException, muestra cliente, canal y motivo, y continúa con el siguiente envío. Cada canal se envía dentro de su propio try/catch, de modo que el fallo de uno no impida el envío por el otro.
+
+Estructura de archivos:
+- Sin cambios: src/Customer.java, src/Notifier.java, src/EmailNotifier.java, src/ShippingService.java
+- Modificado: src/Main.java
+- Nuevos: src/WhatsAppSdk.java, src/WhatsAppAdapter.java
+
+Para agregar un canal nuevo solo debe hacer falta una clase que implemente Notifier (un adapter, si su proveedor es incompatible) y su registro en Main.
+
+Al finalizar la implementación, compilar y ejecutar Main para comprobar que funciona.
+```
+
+### Prompt `Tasks`
+
+```text
+/speckit-tasks Generá la lista de tareas para implementar el plan completo. No incluyas tareas de tests ni de documentación externa (README, guías); los comentarios en el código sí se incluyen, según la constitution.
+```
+
+### Prompt `Implement`
+```text
+/speckit-implement Implementá todas las tareas de tasks.md.
+```
+
+## 3. Puntos de verificación 
+Se verificó que el código generado cumpla con los siguientes criterios:
+* [X]	**Polimorfismo:** 
+* [X]	**Contrato y encapsulación:** 
+* [X]	**Acoplamiento a la abstracción:** 
+* [X]	**Extensibilidad:** 
+* [X]	**Comportamiento esperado:** 
+
+
+## 4. Salida por consola
+Resultado de ejecutar `java -cp out Main`:
+```bash
+
+```
+
+## 5. Diagrama UML
+
+![Diagrama UML Ada`ter](./docs/uml-adapter.png)
