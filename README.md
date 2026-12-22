@@ -11,6 +11,7 @@ La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit
 * **Patrones creacionales**
   * [Builder](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/builder)
 * **Patrones estructurales**
+  * [Adapter](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/adapter)
 
 ## Parámetros del entorno
 
