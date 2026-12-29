@@ -101,7 +101,7 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
-```bash
+```text
 Crear TX-001
 [EMAIL] TX-001 | ana@example.com | 1250.00 | pendiente
 [LOG] TX-001 | creación | estado: pendiente
