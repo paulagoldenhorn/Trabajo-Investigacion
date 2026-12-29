@@ -15,7 +15,7 @@
 | **Plan** | Copilot Fusion (gpt-6-luna) | 01m 21s | 1,7 
 | **Tasks** | Copilot Fusion (gpt-6-luna) | 01m 50s | 1,8 
 | **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 11s | 1,3 
-| **Total** | - | 05m 08s | 6,1 
+| **Total** | - | **05m 08s** | **6,1**
 
 ### Prompt `Specify`
 
