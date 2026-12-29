@@ -127,3 +127,8 @@ Expirar TX-003
 ## 5. Diagrama UML
 
 ![Diagrama UML Observer](./docs/uml-observer.png)
+
+## 6. Desviaciones respecto de lo pedido
+*	Salvo `TransactionSubject`, los comentarios no identifican claramente el rol de cada clase en el patrón. Describen bien lo que hace cada una, pero no indican si es el sujeto abstracto, el observador abstracto, un observador concreto o el cliente.
+*	En el *enum* `TransactionStatus`, los métodos `getLabel()` y `toString()` devuelven lo mismo. De hecho, `getLabel()` no se usa, ya que los mensajes recurren a `toString()`, por lo que es código innecesario.
+
