@@ -98,7 +98,7 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
-```bash
+```text
 === Petición GET ===
 GET https://api.example.com/users
 Headers: {Accept=application/json}
