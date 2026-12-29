@@ -155,7 +155,7 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
-```bash
+```text
 [EMAIL] Para: pablo@hotmail.com | Hola Pablo, tu paquete PK-001 está: En camino
 [WHATSAPP] Teléfono: 5491155550001 | Plantilla: package_status | Parámetros: {message=Hola Pablo, tu paquete PK-001 está: En camino}
 [ERROR] Bautista por canal email: Dirección de email inválida: bauti.gmail.com
