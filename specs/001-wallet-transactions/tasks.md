@@ -16,7 +16,7 @@
 
 **Propósito**: Crear la carpeta fuente requerida por el plan.
 
-- [ ] T001 Crear el directorio de fuentes Java `src/`.
+- [X] T001 Crear el directorio de fuentes Java `src/`.
 
 ---
 
@@ -24,9 +24,9 @@
 
 **Propósito**: Crear el contrato Observer y los estados compartidos que necesitan las historias.
 
-- [ ] T002 [P] Crear `TransactionStatus` con `PENDING`, `CONFIRMED`, `REJECTED` y `EXPIRED`, sus etiquetas en español y un comentario breve de rol en `src/TransactionStatus.java`.
-- [ ] T003 [P] Crear la clase abstracta `Subject`, que solo conoce una lista de `TransactionObserver`, con `public void attach(TransactionObserver observer)` y `protected void notifyObservers()` que invoca `update()` en orden de asociación; incluir su comentario de rol en `src/Subject.java`.
-- [ ] T004 [P] Crear la clase abstracta `TransactionObserver` con la referencia a un `TransactionSubject`, `observerState` nulo antes del registro y `abstract void update()`; incluir su comentario de rol en `src/TransactionObserver.java`.
+- [X] T002 [P] Crear `TransactionStatus` con `PENDING`, `CONFIRMED`, `REJECTED` y `EXPIRED`, sus etiquetas en español y un comentario breve de rol en `src/TransactionStatus.java`.
+- [X] T003 [P] Crear la clase abstracta `Subject`, que solo conoce una lista de `TransactionObserver`, con `public void attach(TransactionObserver observer)` y `protected void notifyObservers()` que invoca `update()` en orden de asociación; incluir su comentario de rol en `src/Subject.java`.
+- [X] T004 [P] Crear la clase abstracta `TransactionObserver` con la referencia a un `TransactionSubject`, `observerState` nulo antes del registro y `abstract void update()`; incluir su comentario de rol en `src/TransactionObserver.java`.
 
 **Punto de control**: Las abstracciones y el enum están definidos; la notificación conoce únicamente a `TransactionObserver`.
 
@@ -40,10 +40,10 @@
 
 ### Implementación
 
-- [ ] T005 [P] [US1] Crear `TransactionSubject` con identificador, email, monto `BigDecimal`, estado y getters; implementar `register()` una sola vez (establece `PENDING`) y `changeStatus()` solo desde `PENDING` a `CONFIRMED`, `REJECTED` o `EXPIRED`; validar antes de mutar o notificar, y lanzar `IllegalStateException` con identificador y motivo ante registro repetido, cambio antes del registro o cualquier transición no permitida, sin modificar estado ni notificar, en `src/TransactionSubject.java`.
-- [ ] T006 [P] [US1] Crear `EmailNotificationObserver` que consulte el estado actual, simule cada email con prefijo `[EMAIL]`, incluya identificador, email del usuario, monto y estado en español, actualice `observerState` e incluya comentario de rol en `src/EmailNotificationObserver.java`.
-- [ ] T007 [P] [US1] Crear `TransactionLogObserver` que incluya el identificador y use `observerState` nulo para registrar la creación en pendiente; en actualizaciones posteriores mostrar estados anterior y nuevo, imprimir con prefijo `[LOG]`, actualizar `observerState` e incluir comentario de rol en `src/TransactionLogObserver.java`.
-- [ ] T008 [US1] Crear `Main` con un único auxiliar que construya cada transacción y sus propios observadores, asocie email antes que log, registre y ejecute las operaciones válidas: crear/confirmar TX-001 (`ana@example.com`, `1250.00`), crear/rechazar TX-002 (`bruno@example.com`, `800.50`) y crear/expirar TX-003 (`carla@example.com`, `99.99`); imprimir qué se hace antes de cada operación e incluir comentario de rol en `src/Main.java`.
+- [X] T005 [P] [US1] Crear `TransactionSubject` con identificador, email, monto `BigDecimal`, estado y getters; implementar `register()` una sola vez (establece `PENDING`) y `changeStatus()` solo desde `PENDING` a `CONFIRMED`, `REJECTED` o `EXPIRED`; validar antes de mutar o notificar, y lanzar `IllegalStateException` con identificador y motivo ante registro repetido, cambio antes del registro o cualquier transición no permitida, sin modificar estado ni notificar, en `src/TransactionSubject.java`.
+- [X] T006 [P] [US1] Crear `EmailNotificationObserver` que consulte el estado actual, simule cada email con prefijo `[EMAIL]`, incluya identificador, email del usuario, monto y estado en español, actualice `observerState` e incluya comentario de rol en `src/EmailNotificationObserver.java`.
+- [X] T007 [P] [US1] Crear `TransactionLogObserver` que incluya el identificador y use `observerState` nulo para registrar la creación en pendiente; en actualizaciones posteriores mostrar estados anterior y nuevo, imprimir con prefijo `[LOG]`, actualizar `observerState` e incluir comentario de rol en `src/TransactionLogObserver.java`.
+- [X] T008 [US1] Crear `Main` con un único auxiliar que construya cada transacción y sus propios observadores, asocie email antes que log, registre y ejecute las operaciones válidas: crear/confirmar TX-001 (`ana@example.com`, `1250.00`), crear/rechazar TX-002 (`bruno@example.com`, `800.50`) y crear/expirar TX-003 (`carla@example.com`, `99.99`); imprimir qué se hace antes de cada operación e incluir comentario de rol en `src/Main.java`.
 
 **Punto de control**: Las creaciones y cambios permitidos muestran los dos observadores en el orden requerido.
 
@@ -57,7 +57,7 @@
 
 ### Implementación
 
-- [ ] T009 [US2] Añadir en `Main` el auxiliar de cambio de estado que capture solo `IllegalStateException`, imprima el mensaje sin stack trace y continúe; incorporar el intento de expiración de TX-001 entre el rechazo de TX-002 y la creación/expiración de TX-003, en `src/Main.java`.
+- [X] T009 [US2] Añadir en `Main` el auxiliar de cambio de estado que capture solo `IllegalStateException`, imprima el mensaje sin stack trace y continúe; incorporar el intento de expiración de TX-001 entre el rechazo de TX-002 y la creación/expiración de TX-003, en `src/Main.java`.
 
 **Punto de control**: El escenario final conserva el estado de TX-001 y continúa hasta completar TX-003.
 
