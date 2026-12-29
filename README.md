@@ -102,7 +102,26 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
 ```bash
-[OUT]
+Crear TX-001
+[EMAIL] TX-001 | ana@example.com | 1250.00 | pendiente
+[LOG] TX-001 | creación | estado: pendiente
+Confirmar TX-001
+[EMAIL] TX-001 | ana@example.com | 1250.00 | confirmada
+[LOG] TX-001 | estado anterior: pendiente | estado nuevo: confirmada
+Crear TX-002
+[EMAIL] TX-002 | bruno@example.com | 800.50 | pendiente
+[LOG] TX-002 | creación | estado: pendiente
+Rechazar TX-002
+[EMAIL] TX-002 | bruno@example.com | 800.50 | rechazada
+[LOG] TX-002 | estado anterior: pendiente | estado nuevo: rechazada
+Intentar expirar TX-001
+TX-001: no se puede cambiar una transacción que ya está confirmada
+Crear TX-003
+[EMAIL] TX-003 | carla@example.com | 99.99 | pendiente
+[LOG] TX-003 | creación | estado: pendiente
+Expirar TX-003
+[EMAIL] TX-003 | carla@example.com | 99.99 | expirada
+[LOG] TX-003 | estado anterior: pendiente | estado nuevo: expirada
 ```
 
 ## 5. Diagrama UML
