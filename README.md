@@ -11,11 +11,11 @@
 
 | Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
 | :--- | :--- | :--- | :--- |
-| **Specify** | - | 00m 00s | 0,0 
-| **Plan** | - | 00m 00s | 0,0 
-| **Tasks** | - | 00m 00s | 0,0 
-| **Implement** | - | 00m 00s | 0,0 
-| **Total** | - | 00m 00s | 0,0 
+| **Specify** | Copilot Fusion (gpt-6-luna) | 00m 46s | 1,3 
+| **Plan** | Copilot Fusion (gpt-6-luna) | 01m 21s | 1,7 
+| **Tasks** | Copilot Fusion (gpt-6-luna) | 01m 50s | 1,8 
+| **Implement** | Copilot Fusion (mai-code-2-flash) | 01m 11s | 1,3 
+| **Total** | - | 05m 08s | 6,1 
 
 ### Prompt `Specify`
 
