@@ -93,7 +93,7 @@ Se verificó que el código generado cumpla con los siguientes criterios:
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
-```bash
+```text
 Archivo: data/ejemplo.txt
 Hola, este es un archivo de texto.
 Tiene tres líneas.
