@@ -1,67 +1,110 @@
-# Trabajo de Investigación
+# Patrón *Observer*
+![Static Badge](https://img.shields.io/badge/Categor%C3%ADa-Comportamiento-orange) 
 
-Este repositorio documenta el procedimiento y reúne los resultados de un trabajo de investigación sobre el desarrollo de software asistido por inteligencia artificial aplicando la metodología *Spec-Driven Development* (SDD) y patrones de diseño orientados a objetos.
+## 1. Descripción del caso de uso
 
-## Estructura de ramas del repositorio
+**Problema:** Considerar un sistema de billeteras virtuales donde, cuando se crea una transacción y se registra como "pendiente", se debe notificar al usuario por email y registrar el evento en un log. Cuando la transacción cambie de estado (por ejemplo, a "confirmada", "rechazada" o “expirada”), se debe notificar nuevamente por email y registrar en el log el paso del estado anterior al nuevo. En el futuro podrían agregarse otras acciones, como notificar los cambios de estado por SMS, por lo que estas no deben estar fuertemente acopladas a la transacción.
 
-La rama `main` contiene el proyecto base. Incluye la herramienta GitHub Spec Kit inicializada y la constitución del proyecto. A partir ella, se ramifica de forma aislada e independiente cada caso de uso. Se creó una rama por patrón implementado:
+**Solución:** Aplicando el patrón `Observer`, la transacción es el sujeto concreto y hereda de la clase abstracta del sujeto, mientras que el notificador por email y el registrador de eventos son los observadores concretos, que heredan de la clase abstracta del observador. Estos últimos mantienen una referencia a la transacción y almacenan su último estado conocido, que actualizan al ser notificados.
 
-* **Patrones de comportamiento**
-  * [Strategy](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/strategy)
-* **Patrones creacionales**
-  * [Builder](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/builder)
-* **Patrones estructurales**
-  * [Adapter](https://github.com/paulagoldenhorn/Trabajo-Investigacion/tree/adapter)
+## 2. Registro de ejecución
 
-## Parámetros del entorno
+| Fase SDD | Modelo de lenguaje | Tiempo de ejecución | Créditos consumidos
+| :--- | :--- | :--- | :--- |
+| **Specify** | - | 00m 00s | 0,0 
+| **Plan** | - | 00m 00s | 0,0 
+| **Tasks** | - | 00m 00s | 0,0 
+| **Implement** | - | 00m 00s | 0,0 
+| **Total** | - | 00m 00s | 0,0 
 
-* **Etorno:** GitHub Codespaces.
-* **Herramienta SDD:** GitHub Spec Kit (`v1.2.2`)
-* **Agente:** GitHub Copilot (modo `Auto`).
-* **Modelo de lenguaje:** Selección automática en cada ejecución.
-
-## Inicialización del proyecto base (`main`)
-
-### 1. Inicializar GitHub Spec Kit
-
-Ejecutar en la terminal los siguientes comandos:
-
-```bash
-# 1. Instalación del gestor de paquetes y herramientas uv
-pip install uv
-
-# 2. Instalación de GitHub Spec Kit (versión 1.2.2) mediante uv
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.2
-
-# 3. Inicialización de Spec Kit en el directorio actual (raíz del repositorio), configurado para GitHub Copilot y scripts de shell sh (POSIX Shell (bash/zsh))
-specify init --here --integration co-pilot --script sh
-```
-
-### 2. Crear la constitución del proyecto
-
-Ejecutar en la pestaña de chat el siguiente prompt:
+### Prompt `Specify`
 
 ```text
-/speckit-constitution Crea los principios del proyecto con estas reglas:
+/speckit-specify Quiero un módulo de billetera virtual que permita registrar transacciones y cambiar su estado, notificando al usuario y dejando registro de cada evento.
 
-1. Simplicidad primero: el código debe ser fácil de leer, con clases cortas, nombres descriptivos y sin abstracciones innecesarias.
+Estados soportados: pendiente, confirmada, rechazada y expirada. Acciones soportadas inicialmente ante cada evento: notificación por email y registro en un log. Se espera que en el futuro se agreguen más acciones (por ejemplo, notificación por SMS), por lo que agregar una acción nueva no debe obligar a modificar la lógica de la transacción ni las acciones existentes.
 
-2. Restricciones: no se implementan endpoints, servidores web, interfaces gráficas ni bases de datos, los sistemas externos que el caso requiera se simulan con clases propias y la interacción con el usuario es solo por consola.
+Usuarios:
+- Persona que ejecuta el programa de ejemplo: quiere ver por consola qué ocurre cuando una transacción se crea y cambia de estado.
+- Persona desarrolladora que mantiene el módulo: quiere poder sumar nuevas acciones ante los eventos de una transacción.
 
-3. Un solo patrón protagonista: se aplica únicamente el patrón indicado en el plan, sin otros patrones salvo que el plan los declare como colaboradores imprescindibles y sin frameworks.
+Historias de usuario:
+1. Como persona que ejecuta el ejemplo, quiero que al crear una transacción quede en estado pendiente, se notifique al usuario por email y se registre el evento en el log.
+2. Como persona que ejecuta el ejemplo, quiero que cuando una transacción pendiente pase a confirmada, rechazada o expirada, se notifique nuevamente al usuario por email.
+3. Como persona que ejecuta el ejemplo, quiero que cada cambio de estado quede registrado en el log con el estado anterior y el nuevo.
+4. Como persona desarrolladora que mantiene el módulo, quiero poder sumar una nueva acción sin tocar el código de la transacción ni de las acciones ya existentes.
+5. Como persona que ejecuta el ejemplo, quiero recibir un mensaje claro si intento un cambio de estado no permitido.
 
-4. Lenguaje y herramientas: Java 17 o superior, sin dependencias externas ni herramientas de build, salvo que el plan lo justifique explícitamente, y sin usar clases ni métodos obsoletos de la biblioteca estándar.
+Contexto: el envío de email y el log son sistemas externos simulados, cuya actividad se ve por consola y se distingue claramente. Cada transacción tiene un identificador, el email del usuario y un monto. Solo se permite pasar de pendiente a confirmada, rechazada o expirada; estos tres estados son finales. Un cambio no permitido no modifica la transacción, no envía emails y no registra eventos en el log. Cada transacción se registra una sola vez; las acciones simuladas no fallan. Cada mensaje de email y de log incluye el identificador de la transacción, y el de email incluye además el email del usuario y el monto. Ante cada evento se muestra primero el email y después el log.
 
-5. Anti-sobrediseño: no agregar clases, interfaces, utilidades ni configuración que no sean estrictamente necesarias para cumplir la especificación.
+El programa principal ejecuta en este orden, con datos de ejemplo definidos en el propio programa:
+1. Crea la transacción TX-001 y la confirma.
+2. Crea la transacción TX-002 y la rechaza.
+3. Intenta expirar TX-001, que ya está confirmada.
+4. Crea la transacción TX-003 y la expira.
 
-6. Tests: en esta versión no se escriben tests automatizados ni se agregan frameworks de testing, y la verificación se hace ejecutando el programa y revisando la salida por consola.
+Para cada operación muestra por consola qué se está haciendo y la evidencia de las acciones ejecutadas. Si el cambio de estado no está permitido, muestra un mensaje claro que indica la transacción y el motivo, y continúa con la siguiente operación sin interrumpirse.
 
-7. Idioma: todos los artefactos (constitution, spec, plan, tasks) y los comentarios del código se redactan en español, y los nombres de clases, métodos y variables se escriben en inglés.
+Fuera de alcance: endpoints, APIs, interfaz gráfica, base de datos, envío real de emails, escritura del log en archivos, implementación de SMS, movimientos de saldo, expiración automática por tiempo, validación de los datos de la transacción, concurrencia, reintentos ante fallas de las acciones, tests automatizados.
 
-8. Manejo de errores: si el caso de uso puede fallar, los errores se señalan con excepciones estándar de Java (sin crear clases personalizadas) y se capturan de forma específica en un único lugar, el programa principal, que muestra un mensaje claro por consola y continúa con la siguiente operación, sin catch vacíos, sin capturar Exception genérica y sin mostrar stack traces, y si el caso no puede fallar no se agrega manejo de errores.
+Criterios de éxito:
+- Al crear cada transacción se ven en consola un email y un registro de log que indican que está pendiente.
+- Cada cambio de estado permitido produce un email con el estado nuevo y un registro de log con el estado anterior y el nuevo.
+- Un cambio de estado no permitido produce un mensaje claro que indica la transacción y el motivo, y el programa no se rompe.
+- Sumar una acción nueva requiere solo agregar código para esa acción e incorporarla en el programa principal, sin cambiar la transacción ni las acciones existentes.
 
-9. Roles visibles: cada clase tiene un nombre que refleja su rol en el patrón y un comentario breve que lo explica, para poder ubicar el patrón sin leer todo el código.
-
-10. Demostración observable: el programa principal ejecuta un escenario corto y muestra por consola evidencia visible de que el patrón funciona.
+No dejes marcas [NEEDS CLARIFICATION]: si algo no está definido, asume la opción más simple y documenta la suposición.
 ```
-> **Detalle sobre la ejecución:** **Modelo de lenguaje** `Copilot Fusion (mai-code-2-flash)` • **Tiempo de ejecución** 57s • **Créditos consumidos** 0,7.
+
+### Prompt `Plan`
+
+```text
+/speckit-plan Stack técnico: Java 17+, sin paquetes (sin declaración package), sin dependencias externas ni herramientas de build. Se compila con javac y se ejecuta con java desde la raíz del proyecto. Montos con java.math.BigDecimal.
+
+Patrón de diseño obligatorio: Observer. Roles:
+- Estado: TransactionStatus (enum): PENDING, CONFIRMED, REJECTED, EXPIRED, cada uno con su nombre en español para mostrar por consola.
+- Subject (clase abstracta): Subject, con una lista de TransactionObserver y los métodos "public void attach(TransactionObserver observer)" y "protected void notifyObservers()", que llama a update() en cada observador en el orden en que fueron asociados. Solo conoce la clase abstracta TransactionObserver.
+- Subject concreto: TransactionSubject extends Subject, con id, email del usuario, monto y estado actual. Métodos: "void register()" (establece PENDING y notifica), "void changeStatus(TransactionStatus newStatus)" (actualiza el estado y notifica) y los getters necesarios. register() solo se permite una vez y changeStatus() solo desde PENDING hacia CONFIRMED, REJECTED o EXPIRED; en otro caso lanzan IllegalStateException sin modificar el estado ni notificar, con un mensaje que incluya el id y el motivo. Si changeStatus() se llama antes de register(), lanza IllegalStateException indicando que la transacción no fue registrada, sin usar el estado nulo para armar el mensaje. No captura excepciones.
+- Observer (clase abstracta): TransactionObserver, con una referencia a la TransactionSubject observada, un atributo "observerState" con el último estado conocido (null antes del registro) y un método "abstract void update()". Cada observador consulta el estado al Subject (modelo pull).
+- Observadores concretos, cada uno en su propio archivo: EmailNotificationObserver (simula el envío de un email al usuario informando el estado actual) y TransactionLogObserver (simula el log: si observerState es null registra la creación en pendiente; si no, registra el estado anterior y el nuevo). Ambos actualizan observerState en cada update(), imprimen por consola con los prefijos [EMAIL] y [LOG] y no capturan excepciones. Todos los mensajes incluyen el id de la transacción; el de email incluye además el email del usuario y el monto. Ellos mismos son la simulación de los sistemas externos: no se crean clases de servicio adicionales.
+- Cliente: Main, que crea cada TransactionSubject, le asocia con attach una instancia propia de cada observador (porque cada observador guarda el estado de una sola transacción), la registra y ejecuta el escenario de la spec en el orden indicado. La creación y asociación de observadores se hace en un único método auxiliar. Es el único lugar con try/catch: en un método auxiliar para cambiar el estado captura específicamente IllegalStateException, muestra el mensaje y continúa con la siguiente operación, sin stack trace. Antes de cada operación imprime qué se está haciendo. Asocia primero EmailNotificationObserver y después TransactionLogObserver.
+
+Estructura de archivos:
+- src/Main.java, src/Subject.java, src/TransactionSubject.java, src/TransactionStatus.java, src/TransactionObserver.java, src/EmailNotificationObserver.java, src/TransactionLogObserver.java
+
+Cada clase lleva un comentario breve en español que indica su rol en el patrón.
+
+Para agregar una acción nueva (por ejemplo, SMS) solo debe hacer falta una clase nueva que extienda TransactionObserver y una línea de attach en el método auxiliar de Main.
+
+Al finalizar la implementación, compilar y ejecutar Main para comprobar que funciona.
+```
+
+### Prompt `Tasks`
+
+```text
+/speckit-tasks Generá la lista de tareas para implementar el plan completo. No incluyas tareas de tests ni de documentación externa (README, guías); los comentarios en el código sí se incluyen, según la constitution.
+```
+
+### Prompt `Implement`
+```text
+/speckit-implement Implementá todas las tareas de tasks.md.
+```
+
+## 3. Puntos de verificación 
+Se verificó que el código generado cumpla con los siguientes criterios:
+* [X]	**Polimorfismo:** .
+* [X]	**Contrato y encapsulación:** .
+* [X]	**Acoplamiento a la abstracción:** .
+* [X]	**Extensibilidad:** .
+* [X]	**Comportamiento esperado:** .
+
+
+## 4. Salida por consola
+Resultado de ejecutar `java -cp out Main`:
+```bash
+[OUT]
+```
+
+## 5. Diagrama UML
+
+![Diagrama UML Observer](./docs/uml-observer.png)
