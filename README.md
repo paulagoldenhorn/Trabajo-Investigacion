@@ -92,12 +92,11 @@ Al finalizar la implementación, compilar y ejecutar Main para comprobar que fun
 
 ## 3. Puntos de verificación 
 Se verificó que el código generado cumpla con los siguientes criterios:
-* [X]	**Polimorfismo:** .
-* [X]	**Contrato y encapsulación:** .
-* [X]	**Acoplamiento a la abstracción:** .
-* [X]	**Extensibilidad:** .
-* [X]	**Comportamiento esperado:** .
-
+* [X]	**Polimorfismo:** el sujeto no contiene condicionales por tipo para decidir cómo reaccionar ante un evento; notifica de manera uniforme a todos los observadores registrados y cada uno resuelve su propia reacción (en este caso, enviar un email o registrar en el log).
+* [X]	**Contrato y encapsulación:** existen una abstracción de sujeto, que administra y notifica a los observadores, y una abstracción de observador con la operación común de actualización. Cada observador concreto se encapsula en su propia clase, y el estado del sujeto concreto solo cambia mediante operaciones que validan la transición antes de notificar.
+* [X]	**Acoplamiento a la abstracción:** el sujeto solo referencia la abstracción de observador (nunca clases concretas), y la creación y asociación de los observadores se realizan en el cliente. Cada observador concreto referencia al sujeto concreto para consultar su estado y conserva el último conocido.
+* [X]	**Extensibilidad:** agregar una nueva reacción (en este caso, una notificación por SMS) requiere crear una nueva clase de observador concreto y asociarla en el cliente, sin alterar el sujeto ni los observadores existentes.
+* [X]	**Comportamiento esperado:** la ejecución del cliente produce el resultado esperado para los casos válidos y maneja de forma controlada y legible los casos inválidos (en este caso, un email y un registro de log ante cada creación y cada cambio de estado permitido, con el estado anterior y el nuevo en el log de los cambios; y un mensaje claro, sin notificaciones, al intentar expirar una transacción ya confirmada).
 
 ## 4. Salida por consola
 Resultado de ejecutar `java -cp out Main`:
